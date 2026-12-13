@@ -164,11 +164,11 @@
     <!-- ================= VIEW: HOME ================= -->
     <div id="view-home" class="view-section active">
         <!-- Hero -->
-        <section class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden py-20">
+        <section class="hero-bg min-h-[78vh] md:min-h-[88vh] flex flex-col items-center justify-center text-center px-6 relative overflow-hidden py-16">
             <div class="hero-overlay"></div>
             <div class="relative z-10 max-w-4xl mx-auto">
                 <div class="relative inline-block mb-10">
-                    <img src="1000049066.png" class="w-48 md:w-72 lg:w-80 h-auto mx-auto relative z-10 object-contain drop-shadow-[0_0_15px_rgba(204,0,0,0.5)]">
+                    <img src="1000049066.png" class="h-40 md:h-56 lg:h-64 w-auto mx-auto relative z-10 object-contain drop-shadow-[0_0_15px_rgba(204,0,0,0.5)]">
                     <div class="absolute inset-0 bg-trs-red rounded-full blur-3xl opacity-30 -z-0 scale-150 pointer-events-none"></div>
                 </div>
                 
@@ -185,17 +185,27 @@
             </div>
         </section>
 
-        <!-- New Client Special -->
+        <!-- Offers: new client special + 4-hour no-engineer deal -->
         <section class="bg-trs-red text-white">
-            <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-4 gap-y-2 text-center">
-                <p class="font-display font-bold uppercase tracking-widest text-sm md:text-base">
-                    New clients: <span class="whitespace-nowrap">$20 off</span> your first 3-hour session with engineer
-                </p>
-                <span class="hidden sm:inline text-white/50">·</span>
-                <p class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold">
-                    Code <span class="bg-black text-white px-2 py-0.5 tracking-[0.3em]">FIRST20</span>
-                </p>
-                <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="text-xs md:text-sm font-bold uppercase tracking-widest underline underline-offset-4 hover:text-black transition">Claim it</a>
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 md:divide-x md:divide-white/25">
+                <!-- New Client Special -->
+                <div class="order-2 md:order-1 px-6 pr-20 sm:pr-6 py-4 flex flex-col items-center justify-center gap-y-2 text-center">
+                    <p class="font-display font-bold uppercase tracking-widest text-sm md:text-base">
+                        New clients: <span class="whitespace-nowrap">$20 off</span> your first 3-hour session with engineer
+                    </p>
+                    <p class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold">
+                        Code <span class="bg-black text-white px-2 py-0.5 tracking-[0.3em]">FIRST20</span>
+                        <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="ml-2 font-bold uppercase tracking-widest underline underline-offset-4 hover:text-black transition">Claim it</a>
+                    </p>
+                </div>
+                <!-- 4-hour deal: $120, no engineer -->
+                <div class="order-1 md:order-2 bg-black px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3 text-center border-b border-white/15 md:border-b-0 md:border-t-0">
+                    <div>
+                        <p class="font-display font-bold uppercase tracking-widest text-sm md:text-base">4 Hours, No Engineer &mdash; $120</p>
+                        <p class="text-xs md:text-sm text-gray-400 mt-1">$50 to book, $70 at the session.</p>
+                    </div>
+                    <a href="https://BeachSideRecording.as.me/?appointmentType=60502238" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-trs-red text-white px-6 py-2.5 font-display font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-trs-dark transition">Book Now</a>
+                </div>
             </div>
         </section>
 
