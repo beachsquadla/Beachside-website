@@ -110,6 +110,78 @@
         .y-typing {
           animation: y-typing 0.6s ease-in-out infinite;
         }
+
+        /* —— $120 offer spotlight (black / crimson / white) —— */
+        @keyframes dealSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes dealSweep { 0% { transform: translateX(-160%) skewX(-18deg); } 55%, 100% { transform: translateX(320%) skewX(-18deg); } }
+        @keyframes dealSheen { 0%, 100% { background-position: 115% 0; } 50% { background-position: -15% 0; } }
+        @keyframes dealPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(204,0,0,0.5), 0 10px 26px -8px rgba(204,0,0,0.65); }
+            50% { box-shadow: 0 0 0 7px rgba(204,0,0,0), 0 12px 40px -4px rgba(204,0,0,0.95); }
+        }
+        @keyframes dealBreathe { 0%, 100% { opacity: .4; } 50% { opacity: .85; } }
+        .deal-panel { position: relative; padding: 2px; background: #050505; overflow: hidden; }
+        .deal-border {
+            position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            background: conic-gradient(from 0deg, rgba(204,0,0,0) 0deg, #cc0000 55deg, #ff8080 105deg, #ffffff 135deg, #ff8080 165deg, #cc0000 215deg, rgba(204,0,0,0) 285deg);
+            animation: dealSpin 7s linear infinite; pointer-events: none;
+        }
+        .deal-inner {
+            position: relative; z-index: 1; overflow: hidden;
+            background: radial-gradient(120% 150% at 50% 0%, #1b0000 0%, #060606 55%, #000 100%);
+        }
+        .deal-glow {
+            position: absolute; inset: -40% -10%;
+            background: radial-gradient(45% 55% at 50% 50%, rgba(204,0,0,0.38), transparent 70%);
+            animation: dealBreathe 4.5s ease-in-out infinite; pointer-events: none;
+        }
+        .deal-sweep {
+            position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: translateX(-160%) skewX(-18deg);
+            animation: dealSweep 5.5s ease-in-out infinite; pointer-events: none;
+        }
+        .deal-price {
+            font-family: 'Anton', sans-serif; line-height: 0.85; letter-spacing: 0.01em;
+            background: linear-gradient(100deg, #ffffff 0%, #ffe6e6 30%, #ff9c9c 46%, #ffffff 58%, #ffffff 100%);
+            background-size: 260% 100%;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: dealSheen 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(204,0,0,0.6));
+        }
+        .deal-cta { position: relative; overflow: hidden; animation: dealPulse 2.4s ease-in-out infinite; }
+        .deal-cta::after {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-160%) skewX(-20deg);
+            animation: dealSweep 2.8s ease-in-out infinite; pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .deal-border, .deal-glow, .deal-sweep, .deal-price, .deal-cta, .deal-cta::after { animation: none !important; }
+        }
+
+        /* Hero crest: trim the transparent padding in 1000049066.png (emblem = 597px of 1422px height) so the graphic itself renders at the frame height */
+        .crest-frame {
+            position: relative; overflow: hidden; display: block;
+            width: fit-content; margin-left: auto; margin-right: auto;
+            height: 200px;
+            filter: drop-shadow(0 0 22px rgba(204,0,0,0.55));
+        }
+        .crest-frame img { display: block; height: 335px; width: auto; margin-top: -71px; }
+        @media (min-width: 640px) {
+            .crest-frame { height: 250px; }
+            .crest-frame img { height: 418px; margin-top: -88px; }
+        }
+        @media (min-width: 768px) {
+            .crest-frame { height: 310px; }
+            .crest-frame img { height: 519px; margin-top: -110px; }
+        }
+        @media (min-width: 1024px) {
+            .crest-frame { height: 350px; }
+            .crest-frame img { height: 586px; margin-top: -124px; }
+        }
     </style>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
@@ -164,23 +236,25 @@
     <!-- ================= VIEW: HOME ================= -->
     <div id="view-home" class="view-section active">
         <!-- Hero -->
-        <section class="hero-bg min-h-[78vh] md:min-h-[88vh] flex flex-col items-center justify-center text-center px-6 relative overflow-hidden py-16">
+        <section class="hero-bg flex flex-col items-center justify-center text-center px-6 relative overflow-hidden pt-[72px] pb-4 md:pt-20 md:pb-5">
             <div class="hero-overlay"></div>
             <div class="relative z-10 max-w-4xl mx-auto">
-                <div class="relative inline-block mb-10">
-                    <img src="1000049066.png" class="h-40 md:h-56 lg:h-64 w-auto mx-auto relative z-10 object-contain drop-shadow-[0_0_15px_rgba(204,0,0,0.5)]">
-                    <div class="absolute inset-0 bg-trs-red rounded-full blur-3xl opacity-30 -z-0 scale-150 pointer-events-none"></div>
+                <div class="relative inline-block mb-4 md:mb-6">
+                    <div class="absolute -inset-6 bg-trs-red rounded-full blur-3xl opacity-30 z-0 scale-150 pointer-events-none"></div>
+                    <div class="crest-frame z-10">
+                        <img src="1000049066.png" alt="Beachside Studios crest">
+                    </div>
                 </div>
                 
-                <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold uppercase tracking-tight leading-none mb-6">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight leading-none mb-3 md:mb-4">
                     Stop Just Recording.<br><span class="text-trs-red">Start Making History.</span>
                 </h1>
-                <p class="text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light tracking-wide px-2">
+                <p class="text-sm sm:text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-4 md:mb-6 font-light tracking-wide px-2">
                     From raw demos to radio-ready masters, Beachside Studios provides the tools, privacy, and precision your music deserves.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="bg-trs-red text-white px-10 py-4 font-display font-bold text-lg uppercase tracking-widest hover:bg-white hover:text-trs-dark transition w-full sm:w-auto cursor-pointer">Book Session</a>
-                    <button type="button" onclick="scrollToSection('studio-gallery')" class="border border-white text-white px-10 py-4 font-display font-bold text-lg uppercase tracking-widest hover:bg-white hover:text-black transition w-full sm:w-auto cursor-pointer">Explore Studio</button>
+                <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:gap-3 md:gap-4 justify-center">
+                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="bg-trs-red text-white px-2 py-3 sm:px-10 md:py-4 font-display font-bold text-[13px] sm:text-base md:text-lg uppercase tracking-wide sm:tracking-widest hover:bg-white hover:text-trs-dark transition w-full sm:w-auto cursor-pointer whitespace-nowrap">Book Session</a>
+                    <button type="button" onclick="scrollToSection('studio-gallery')" class="border border-white text-white px-2 py-3 sm:px-10 md:py-4 font-display font-bold text-[13px] sm:text-base md:text-lg uppercase tracking-wide sm:tracking-widest hover:bg-white hover:text-black transition w-full sm:w-auto cursor-pointer whitespace-nowrap">Explore Studio</button>
                 </div>
             </div>
         </section>
@@ -199,12 +273,18 @@
                     </p>
                 </div>
                 <!-- 4-hour deal: $120, no engineer -->
-                <div class="order-1 md:order-2 bg-black px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3 text-center border-b border-white/15 md:border-b-0 md:border-t-0">
-                    <div>
-                        <p class="font-display font-bold uppercase tracking-widest text-sm md:text-base">4 Hours, No Engineer &mdash; $120</p>
-                        <p class="text-xs md:text-sm text-gray-400 mt-1">$50 to book, $70 at the session.</p>
+                <div class="order-1 md:order-2 deal-panel border-b border-white/15 md:border-b-0">
+                    <div class="deal-border" aria-hidden="true"></div>
+                    <div class="deal-inner flex flex-col sm:flex-row items-center justify-center gap-x-5 md:gap-x-6 lg:gap-x-8 gap-y-3 px-6 py-4 md:py-5 text-center">
+                        <div class="deal-glow" aria-hidden="true"></div>
+                        <div class="deal-sweep" aria-hidden="true"></div>
+                        <div class="relative z-10">
+                            <p class="font-display font-bold uppercase tracking-[0.22em] text-xs sm:text-sm md:text-base text-white/90">4 Hours, No Engineer &mdash;</p>
+                            <p class="deal-price text-6xl md:text-7xl lg:text-8xl mt-1">$120</p>
+                            <p class="text-xs sm:text-sm md:text-base text-gray-300 tracking-wide mt-1.5">$50 to book, $70 at the session.</p>
+                        </div>
+                        <a href="https://BeachSideRecording.as.me/?appointmentType=60502238" target="_blank" rel="noopener noreferrer" class="deal-cta relative z-10 shrink-0 bg-trs-red text-white px-8 py-4 md:px-9 md:py-5 font-display font-bold uppercase tracking-[0.2em] text-sm md:text-lg hover:bg-white hover:text-trs-dark transition-colors">Book Now</a>
                     </div>
-                    <a href="https://BeachSideRecording.as.me/?appointmentType=60502238" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-trs-red text-white px-6 py-2.5 font-display font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-trs-dark transition">Book Now</a>
                 </div>
             </div>
         </section>
