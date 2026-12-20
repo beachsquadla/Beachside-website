@@ -4,400 +4,900 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#1b2b50">
+    <meta name="description" content="Beachside Studios — a premium private recording facility in Inglewood, CA. Stop just recording. Start making history.">
     <title>Beachside Studios | Premium Recording Inglewood</title>
-    
-    <!-- Fonts: Inter, Oswald, Anton, Bebas, Spartan, Russo, Sigmar, Black Ops, Permanent Marker -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;500;700&family=Anton&family=Bebas+Neue&family=League+Spartan:wght@700&family=Russo+One&family=Sigmar+One&family=Black+Ops+One&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <!-- Fonts: Inter (body), Oswald / Anton (display + wordmark), Barlow Condensed (nav + labels), plus cover-art fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Bebas+Neue&family=League+Spartan:wght@700&family=Russo+One&family=Sigmar+One&family=Black+Ops+One&family=Permanent+Marker&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { 
-                        sans: ['Inter', 'sans-serif'], 
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
                         display: ['Oswald', 'sans-serif'],
-                        urban: ['Anton', 'sans-serif']
+                        urban: ['Anton', 'sans-serif'],
+                        cond: ['Barlow Condensed', 'sans-serif']
                     },
-                    colors: { trs: { red: '#cc0000', dark: '#0a0a0a', gray: '#1f1f1f', light: '#f4f4f4' } }
+                    colors: {
+                        trs: { red: '#3b82f6', dark: '#1b2b50', gray: '#1e3054', light: '#e8e8f0' },
+                        ink: '#1b2b50',
+                        panel: '#1e3054',
+                        card: '#233b64',
+                        cardhover: '#2b4676',
+                        accs: '#23375d',
+                        line: '#2c426f',
+                        txt: '#e8e8f0',
+                        txt2: '#889abb',
+                        soft: '#a8b8d4',
+                        dim: '#5e7092',
+                        accent: '#3b82f6',
+                        accent2: '#60a5fa',
+                        acct: '#74b0fb',
+                        violet2: '#8b5cf6',
+                        good: '#22c55e',
+                        bad: '#ef4444',
+                        gold: '#f59e0b',
+                        purple: '#a78bfa'
+                    }
                 }
             }
         }
     </script>
     <style>
-        :root { scroll-behavior: smooth; }
-        body { 
-            background: #000; 
-            color: #fff; 
-            overflow-x: hidden; 
-            -webkit-overflow-scrolling: touch; 
+        /* ============================================================
+           BEACHSIDE STUDIOS — Signal navy design system
+           Palette mirrors readthesignal.net (deep saturated navy,
+           blue/violet accents, crisp 1px borders, soft card shadows)
+           ============================================================ */
+        :root {
+            --bg: #1b2b50;
+            --bg-2: #1e3054;
+            --card: #233b64;
+            --card-hover: #2b4676;
+            --accent-surface: #23375d;
+            --border: #2c426f;
+            --text: #e8e8f0;
+            --text-2: #889abb;
+            --text-soft: #a8b8d4;
+            --text-muted: #5e7092;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --violet: #8b5cf6;
+            --purple: #a78bfa;
+            --green: #22c55e;
+            --red: #ef4444;
+            --gold: #f59e0b;
+            --grad: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --grad-light: linear-gradient(135deg, #60a5fa, #a78bfa);
+            /* Same Signal gradient, shaded just enough for AA white text */
+            --grad-cta: linear-gradient(135deg, rgba(0,0,0,0.22), rgba(0,0,0,0.22)), linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --shadow: 0 1px 2px rgba(4, 10, 28, 0.35), 0 14px 34px -18px rgba(3, 8, 24, 0.65);
+            --shadow-hover: 0 20px 46px -20px rgba(3, 8, 24, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.22);
+            --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+        }
+
+        html { scroll-behavior: smooth; background-color: #1b2b50; }
+        body {
+            background: transparent;
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.65;
         }
-        a, button, input, select, .interactive { 
-            touch-action: manipulation; 
+        /* Ambient Signal glow behind every section */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% -18%, rgba(59, 130, 246, 0.10) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 82% 38%, rgba(139, 92, 246, 0.07) 0%, transparent 62%),
+                radial-gradient(ellipse 50% 42% at 14% 68%, rgba(59, 130, 246, 0.05) 0%, transparent 58%);
         }
-        
+        /* Fine film grain over the whole page */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: var(--noise);
+            background-size: 140px 140px;
+        }
+        a, button, input, select, .interactive { touch-action: manipulation; }
+        [id] { scroll-margin-top: 84px; }
+
+        /* Selection + scrollbar */
+        ::selection { background: rgba(59, 130, 246, 0.35); color: #fff; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #16244a; }
+        ::-webkit-scrollbar-thumb { background: #2c426f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
         /* Loader */
-        #preloader { 
-            position: fixed; 
-            inset: 0; 
-            z-index: 10000; 
-            background: #000; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            transition: opacity 0.5s ease; 
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #16244a;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
         }
         #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .spinner { width: 40px; height: 40px; border: 3px solid #1f1f1f; border-top: 3px solid #cc0000; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        .spinner { width: 40px; height: 40px; border: 3px solid #2c426f; border-top: 3px solid #60a5fa; border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Toggle Switch */
-        .toggle { position: relative; width: 50px; height: 26px; display: inline-block; }
-        .toggle input { opacity: 0; width: 0; height: 0; }
-        .toggle span { position: absolute; inset: 0; background: #333; border-radius: 26px; cursor: pointer; transition: 0.3s; }
-        .toggle span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: 0.3s; }
-        .toggle input:checked + span { background: #cc0000; }
-        .toggle input:checked + span::after { transform: translateX(24px); }
+        /* —— Glassy sticky nav (Signal style) —— */
+        .site-nav {
+            background: rgba(27, 43, 80, 0.72);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            backdrop-filter: blur(22px) saturate(150%);
+            border-bottom: 1px solid rgba(44, 66, 111, 0.85);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .site-nav.scrolled {
+            background: rgba(23, 38, 72, 0.9);
+            border-bottom-color: rgba(44, 66, 111, 1);
+            box-shadow: 0 12px 34px -22px rgba(2, 6, 18, 0.95);
+        }
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-2);
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-link:hover { color: var(--text); }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: -2px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--grad);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .nav-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--purple);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            background: rgba(139, 92, 246, 0.10);
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .nav-premium:hover { color: #fff; border-color: rgba(167, 139, 250, 0.65); background: rgba(139, 92, 246, 0.22); }
+        .brand-crest { border: 1px solid rgba(96, 165, 250, 0.35); background: #16244a; }
 
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-        
-        /* Hero Background */
-        .hero-bg {
+        /* Mobile menu */
+        .mobile-menu {
+            background: rgba(20, 34, 66, 0.94);
+            -webkit-backdrop-filter: blur(26px) saturate(150%);
+            backdrop-filter: blur(26px) saturate(150%);
+        }
+        .mobile-link {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text);
+            padding: 14px 0;
+            width: 100%;
+            text-align: center;
+            border-bottom: 1px solid rgba(44, 66, 111, 0.6);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        .mobile-link:hover { color: var(--accent-light); }
+        .mobile-link.is-accent { color: var(--purple); }
+
+        /* —— Buttons (Signal gradient CTAs) —— */
+        .btn-grad {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-image: var(--grad-cta);
+            color: #fff;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            box-shadow: 0 12px 28px -14px rgba(59, 130, 246, 0.65);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+        .btn-grad:hover { transform: translateY(-1px); filter: brightness(1.07); box-shadow: 0 18px 38px -14px rgba(99, 102, 241, 0.75); color: #fff; }
+        .btn-grad:active { transform: translateY(0); }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(96, 165, 250, 0.38);
+            background: rgba(35, 55, 93, 0.4);
+            color: var(--text);
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-ghost:hover { border-color: var(--accent-light); background: rgba(59, 130, 246, 0.16); color: #fff; transform: translateY(-1px); }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--border);
+            background: rgba(22, 36, 74, 0.5);
+            color: var(--text);
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-outline:hover { border-color: var(--accent-light); background: rgba(59, 130, 246, 0.14); color: #fff; }
+
+        /* —— Section rhythm / surfaces —— */
+        .section { position: relative; padding: 4rem 1.25rem; }
+        @media (min-width: 640px) { .section { padding: 4rem 1.5rem; } }
+        @media (min-width: 768px) { .section { padding: 6rem 1.5rem; } }
+        .section-alt {
+            background: linear-gradient(180deg, rgba(30, 48, 84, 0.9) 0%, rgba(30, 48, 84, 0.62) 100%);
+            border-top: 1px solid rgba(44, 66, 111, 0.6);
+            border-bottom: 1px solid rgba(44, 66, 111, 0.6);
+        }
+        .section-hairline { border-top: 1px solid rgba(44, 66, 111, 0.6); }
+
+        /* —— Type system —— */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 0.9rem;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 22px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-light), var(--violet));
+        }
+        .eyebrow-center { justify-content: center; }
+        .eyebrow-center::after {
+            content: '';
+            width: 22px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--violet), var(--accent-light));
+        }
+        .h2 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            line-height: 1.02;
+            color: var(--text);
+            font-size: 1.9rem;
+        }
+        @media (min-width: 768px) { .h2 { font-size: 2.75rem; } }
+        .h-rule {
+            display: block;
+            width: 64px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--grad);
+        }
+        .h-rule-center { margin-left: auto; margin-right: auto; }
+        .lead { color: var(--text-soft); font-weight: 300; line-height: 1.75; }
+        .grad-text {
+            background: var(--grad-light);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        /* —— Cards —— */
+        .card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), var(--violet), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .card:hover {
+            background: var(--card-hover);
+            border-color: rgba(96, 165, 250, 0.35);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .card:hover::before { opacity: 1; }
+        .card-flat { box-shadow: none; }
+        .card-flat:hover { transform: translateY(-4px); }
+        .card-featured {
+            background: linear-gradient(180deg, #27436f 0%, #233b64 55%, #213860 100%);
+            border-color: rgba(96, 165, 250, 0.45);
+            box-shadow: 0 22px 48px -22px rgba(59, 130, 246, 0.45), var(--shadow);
+        }
+
+        /* —— Chips / labels —— */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .chip-gold { color: var(--gold); background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.28); }
+        .chip-purple { color: var(--purple); background: rgba(139, 92, 246, 0.12); border-color: rgba(167, 139, 250, 0.28); }
+        .chip-green { color: var(--green); background: rgba(34, 197, 94, 0.10); border-color: rgba(34, 197, 94, 0.26); }
+
+        /* —— Hero: deep navy + radial glow + grain —— */
+        .hero {
             position: relative;
             overflow: hidden;
-            background-color: #000;
+            isolation: isolate;
+            background:
+                radial-gradient(58% 52% at 50% 4%, rgba(59, 130, 246, 0.30) 0%, rgba(59, 130, 246, 0) 62%),
+                radial-gradient(44% 40% at 85% 30%, rgba(139, 92, 246, 0.22) 0%, rgba(139, 92, 246, 0) 66%),
+                radial-gradient(42% 40% at 10% 62%, rgba(96, 165, 250, 0.12) 0%, rgba(96, 165, 250, 0) 62%),
+                linear-gradient(180deg, #182749 0%, #1b2b50 58%, #1b2b50 100%);
         }
-        .hero-overlay {
+        .hero::before {
+            content: '';
             position: absolute;
             inset: 0;
             z-index: 1;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+            pointer-events: none;
+            background:
+                radial-gradient(70% 60% at 50% 108%, rgba(27, 43, 80, 0.9) 0%, rgba(27, 43, 80, 0) 70%),
+                linear-gradient(180deg, rgba(12, 22, 46, 0.25) 0%, rgba(12, 22, 46, 0) 30%);
         }
-        @media (max-width: 1024px) { .hero-bg { background-attachment: scroll; } }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.5;
+            background-image: var(--noise);
+            background-size: 140px 140px;
+            mix-blend-mode: soft-light;
+        }
+        .hero-inner { position: relative; z-index: 3; }
+        @keyframes heroUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: none; }
+        }
+        .hero-anim { animation: heroUp 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        .hero-d1 { animation-delay: 0.08s; }
+        .hero-d2 { animation-delay: 0.18s; }
+        .hero-d3 { animation-delay: 0.28s; }
+        .hero-d4 { animation-delay: 0.38s; }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .reveal.in { opacity: 1; transform: none; }
+        .reveal-d1 { transition-delay: 0.08s; }
+        .reveal-d2 { transition-delay: 0.16s; }
+        .reveal-d3 { transition-delay: 0.24s; }
+
+        /* —— Gallery tiles —— */
+        .tile {
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease, filter 0.35s ease;
+            will-change: transform;
+        }
+        .tile:hover {
+            transform: translateY(-4px) scale(1.012);
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: var(--shadow-hover);
+            filter: saturate(1.08);
+        }
+        .tile-frame { border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+        .tile-frame img { transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease; }
+        .tile-frame:hover img { transform: scale(1.03); filter: saturate(1.08); }
+
+        /* —— Toggle Switch —— */
+        .toggle { position: relative; width: 50px; height: 26px; display: inline-block; }
+        .toggle input { opacity: 0; width: 0; height: 0; }
+        .toggle span { position: absolute; inset: 0; background: #2c426f; border-radius: 26px; cursor: pointer; transition: 0.3s; }
+        .toggle span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #e8e8f0; border-radius: 50%; transition: 0.3s; }
+        .toggle input:checked + span { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+        .toggle input:checked + span::after { transform: translateX(24px); }
 
         /* Color Picker Buttons */
         .color-btn {
             width: 32px; height: 32px;
-            border-radius: 50%; border: 2px solid #444;
+            border-radius: 50%; border: 2px solid #2c426f;
             cursor: pointer; transition: all 0.2s;
         }
-        .color-btn.selected { transform: scale(1.1); border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        .color-btn.selected { transform: scale(1.1); border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
         .color-btn:hover { transform: scale(1.15); }
 
         /* SPA Views */
-        .view-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .view-section { display: none; animation: fadeIn 0.35s ease-in-out; }
         .view-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
         .animate-bounce { animation: bounce 0.6s ease-in-out infinite; }
         @keyframes yachty-pulse {
-          0%, 100% { box-shadow: 0 5px 20px rgba(204,0,0,0.5); transform: scale(1); }
-          50% { box-shadow: 0 5px 40px rgba(204,0,0,0.9); transform: scale(1.1); }
+          0%, 100% { box-shadow: 0 6px 22px rgba(59, 130, 246, 0.5); transform: scale(1); }
+          50% { box-shadow: 0 8px 40px rgba(139, 92, 246, 0.75); transform: scale(1.08); }
         }
-        .yachty-thinking {
-          animation: yachty-pulse 0.8s ease-in-out infinite !important;
-        }
+        .yachty-thinking { animation: yachty-pulse 0.8s ease-in-out infinite !important; }
         @keyframes y-typing {
           0%, 100% { transform: scale(1); }
           50% { transform: scale(0.85); }
         }
-        .y-typing {
-          animation: y-typing 0.6s ease-in-out infinite;
-        }
+        .y-typing { animation: y-typing 0.6s ease-in-out infinite; }
 
-        /* —— $120 offer spotlight (black / crimson / white) —— */
+        /* —— Offers band: FIRST20 + $120 spotlight —— */
+        .offers-band {
+            position: relative;
+            background:
+                radial-gradient(60% 120% at 78% 0%, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0) 62%),
+                radial-gradient(50% 110% at 10% 100%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 60%),
+                #1e3054;
+            border-top: 1px solid rgba(44, 66, 111, 0.8);
+            border-bottom: 1px solid rgba(44, 66, 111, 0.8);
+        }
         @keyframes dealSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
         @keyframes dealSweep { 0% { transform: translateX(-160%) skewX(-18deg); } 55%, 100% { transform: translateX(320%) skewX(-18deg); } }
         @keyframes dealSheen { 0%, 100% { background-position: 115% 0; } 50% { background-position: -15% 0; } }
         @keyframes dealPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(204,0,0,0.5), 0 10px 26px -8px rgba(204,0,0,0.65); }
-            50% { box-shadow: 0 0 0 7px rgba(204,0,0,0), 0 12px 40px -4px rgba(204,0,0,0.95); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45), 0 12px 28px -10px rgba(59, 130, 246, 0.6); }
+            50% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0), 0 16px 42px -6px rgba(139, 92, 246, 0.8); }
         }
-        @keyframes dealBreathe { 0%, 100% { opacity: .4; } 50% { opacity: .85; } }
-        .deal-panel { position: relative; padding: 2px; background: #050505; overflow: hidden; }
+        @keyframes dealBreathe { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.85; } }
+        .deal-panel { position: relative; padding: 1px; background: #16244a; overflow: hidden; border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow); }
         .deal-border {
             position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1;
             transform: translate(-50%, -50%);
-            background: conic-gradient(from 0deg, rgba(204,0,0,0) 0deg, #cc0000 55deg, #ff8080 105deg, #ffffff 135deg, #ff8080 165deg, #cc0000 215deg, rgba(204,0,0,0) 285deg);
+            background: conic-gradient(from 0deg, rgba(59, 130, 246, 0) 0deg, #3b82f6 55deg, #a78bfa 105deg, #e8e8f0 135deg, #8b5cf6 170deg, #3b82f6 215deg, rgba(59, 130, 246, 0) 285deg);
             animation: dealSpin 7s linear infinite; pointer-events: none;
         }
         .deal-inner {
             position: relative; z-index: 1; overflow: hidden;
-            background: radial-gradient(120% 150% at 50% 0%, #1b0000 0%, #060606 55%, #000 100%);
+            border-radius: var(--radius);
+            background: radial-gradient(120% 150% at 50% 0%, #22396a 0%, #17264b 55%, #12203f 100%);
         }
         .deal-glow {
             position: absolute; inset: -40% -10%;
-            background: radial-gradient(45% 55% at 50% 50%, rgba(204,0,0,0.38), transparent 70%);
+            background: radial-gradient(45% 55% at 50% 50%, rgba(99, 102, 241, 0.38), transparent 70%);
             animation: dealBreathe 4.5s ease-in-out infinite; pointer-events: none;
         }
         .deal-sweep {
             position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
-            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.08), transparent);
+            background: linear-gradient(100deg, transparent, rgba(147, 197, 253, 0.12), transparent);
             transform: translateX(-160%) skewX(-18deg);
             animation: dealSweep 5.5s ease-in-out infinite; pointer-events: none;
         }
         .deal-price {
             font-family: 'Anton', sans-serif; line-height: 0.85; letter-spacing: 0.01em;
-            background: linear-gradient(100deg, #ffffff 0%, #ffe6e6 30%, #ff9c9c 46%, #ffffff 58%, #ffffff 100%);
+            background: linear-gradient(100deg, #ffffff 0%, #dbeafe 30%, #93c5fd 46%, #c4b5fd 60%, #ffffff 100%);
             background-size: 260% 100%;
             -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent; color: transparent;
             animation: dealSheen 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px rgba(204,0,0,0.6));
+            filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.55));
         }
         .deal-cta { position: relative; overflow: hidden; animation: dealPulse 2.4s ease-in-out infinite; }
         .deal-cta::after {
             content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
-            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
             transform: translateX(-160%) skewX(-20deg);
             animation: dealSweep 2.8s ease-in-out infinite; pointer-events: none;
         }
         @media (prefers-reduced-motion: reduce) {
-            .deal-border, .deal-glow, .deal-sweep, .deal-price, .deal-cta, .deal-cta::after { animation: none !important; }
+            .deal-border, .deal-glow, .deal-sweep, .deal-price, .deal-cta, .deal-cta::after,
+            .hero-anim, .yachty-thinking, .spinner { animation: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
         /* Hero crest: trim the transparent padding in 1000049066.png (emblem = 597px of 1422px height) so the graphic itself renders at the frame height */
         .crest-frame {
             position: relative; overflow: hidden; display: block;
             width: fit-content; margin-left: auto; margin-right: auto;
-            height: 200px;
-            filter: drop-shadow(0 0 22px rgba(204,0,0,0.55));
+            height: 178px;
+            filter: drop-shadow(0 6px 26px rgba(245, 158, 11, 0.28)) drop-shadow(0 0 34px rgba(59, 130, 246, 0.3));
         }
-        .crest-frame img { display: block; height: 335px; width: auto; margin-top: -71px; }
+        .crest-frame img { display: block; height: 298px; width: auto; margin-top: -63px; }
         @media (min-width: 640px) {
-            .crest-frame { height: 250px; }
-            .crest-frame img { height: 418px; margin-top: -88px; }
+            .crest-frame { height: 224px; }
+            .crest-frame img { height: 375px; margin-top: -79px; }
         }
         @media (min-width: 768px) {
-            .crest-frame { height: 310px; }
-            .crest-frame img { height: 519px; margin-top: -110px; }
+            .crest-frame { height: 266px; }
+            .crest-frame img { height: 445px; margin-top: -94px; }
         }
         @media (min-width: 1024px) {
-            .crest-frame { height: 350px; }
-            .crest-frame img { height: 586px; margin-top: -124px; }
+            .crest-frame { height: 296px; }
+            .crest-frame img { height: 495px; margin-top: -105px; }
         }
+
+        /* —— Chatbot —— */
+        .chat-panel {
+            background: #1a2c52;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 24px 60px -20px rgba(2, 6, 18, 0.9), 0 0 0 1px rgba(59, 130, 246, 0.12);
+            overflow: hidden;
+        }
+        .chat-head { background: linear-gradient(135deg, #263f6e 0%, #23375d 100%); border-bottom: 1px solid var(--border); }
+        .bubble-bot { background: var(--accent-surface); color: #c7d5ec; border: 1px solid var(--border); border-radius: 14px 14px 14px 4px; }
+        .bubble-user { background-image: var(--grad-cta); color: #fff; border-radius: 14px 14px 4px 14px; }
+        .chat-input {
+            background: #16244a;
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .chat-input::placeholder { color: var(--text-2); }
+        .chat-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); outline: none; }
+
+        /* —— AI tool form controls —— */
+        .field {
+            background: #16244a;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .field::placeholder { color: var(--text-muted); }
+        .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16); outline: none; }
+        select.field option { background: #16244a; color: var(--text); }
+        .drop-zone {
+            background: rgba(22, 36, 74, 0.6);
+            border: 1.5px dashed #2c426f;
+            border-radius: var(--radius);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .drop-zone:hover { border-color: var(--accent-light); background: rgba(59, 130, 246, 0.08); }
+
+        /* —— Footer —— */
+        .site-footer {
+            background: linear-gradient(180deg, rgba(22, 36, 74, 0.65) 0%, rgba(18, 30, 62, 0.95) 100%);
+            border-top: 1px solid var(--border);
+            position: relative;
+        }
+        .footer-link {
+            color: var(--text-2);
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        .footer-link:hover { color: var(--accent-light); }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(35, 59, 100, 0.55);
+            color: var(--text-soft);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+        .social-btn:hover { border-color: rgba(96, 165, 250, 0.5); color: #fff; background: rgba(59, 130, 246, 0.14); transform: translateY(-1px); }
     </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen">
+<body class="antialiased flex flex-col min-h-screen bg-transparent text-txt">
 
     <!-- Loading Screen -->
     <div id="preloader"><div class="spinner"></div></div>
 
-    <!-- Header / Title Bar -->
-    <header class="fixed top-0 w-full z-40 bg-trs-dark/95 shadow-sm border-b border-white/5" id="navbar">
-        <div class="container mx-auto px-4 py-2 flex justify-between items-center relative z-50">
+    <!-- Header / Glassy Sticky Nav (Signal style) -->
+    <header class="site-nav fixed top-0 w-full z-40" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 py-2.5 flex justify-between items-center relative z-50">
             <!-- Logo + Text Always Visible -->
             <button onclick="navigateTo('view-home')" class="flex items-center gap-3 group cursor-pointer">
                 <div class="relative">
-                    <img src="1000049066.png" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-contain bg-black relative z-10 border border-white/20">
-                    <div class="absolute inset-0 bg-trs-red rounded-full blur-md opacity-50 -z-0 group-hover:opacity-75 transition"></div>
+                    <img src="1000049066.png" class="brand-crest w-10 h-10 md:w-11 md:h-11 rounded-full object-contain relative z-10">
+                    <div class="absolute inset-0 rounded-full blur-md opacity-40 group-hover:opacity-70 transition bg-accent"></div>
                 </div>
-                <span class="font-urban font-bold text-lg md:text-2xl tracking-widest text-white uppercase leading-none pt-1 whitespace-nowrap">
-                    Beachside Studios
+                <span class="font-urban font-bold text-lg md:text-xl tracking-[0.16em] text-txt uppercase leading-none pt-1 whitespace-nowrap">
+                    Beachside <span class="grad-text">Studios</span>
                 </span>
             </button>
 
             <!-- Desktop Nav -->
-            <nav class="hidden lg:flex items-center gap-6">
-                <button type="button" onclick="navigateTo('view-home')" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-white hover:text-trs-red transition cursor-pointer">Home</button>
-                <button type="button" onclick="navigateToAI('audio')" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-white hover:text-trs-red transition cursor-pointer">AI Master</button>
-                <button type="button" onclick="navigateToAI('cover')" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-white hover:text-trs-red transition cursor-pointer">AI Cover Art</button>
-                <button type="button" onclick="navigateTo('view-rates')" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-white hover:text-trs-red transition cursor-pointer">Rates</button>
-                <button type="button" onclick="scrollToSection('location')" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-white hover:text-trs-red transition cursor-pointer">Location</button>
-                <a href="https://beachside-premium.vercel.app" target="_blank" class="text-[10px] xl:text-xs font-bold uppercase tracking-widest text-red-400 hover:text-white transition cursor-pointer border border-red-500/30 px-3 py-1.5 rounded">✦ Premium</a>
-                <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="bg-trs-red text-white px-5 py-2 text-xs font-bold uppercase tracking-wide hover:bg-white hover:text-trs-dark transition">Book Now</a>
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-6">
+                <button type="button" onclick="navigateTo('view-home')" class="nav-link cursor-pointer">Home</button>
+                <button type="button" onclick="navigateToAI('audio')" class="nav-link cursor-pointer">AI Master</button>
+                <button type="button" onclick="navigateToAI('cover')" class="nav-link cursor-pointer">AI Cover Art</button>
+                <button type="button" onclick="navigateTo('view-rates')" class="nav-link cursor-pointer">Rates</button>
+                <button type="button" onclick="scrollToSection('location')" class="nav-link cursor-pointer">Location</button>
+                <a href="https://beachside-premium.vercel.app" target="_blank" class="nav-premium cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Premium
+                </a>
+                <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-grad px-5 py-2 font-cond text-[12px] font-semibold uppercase tracking-[0.16em]">
+                    Book Now
+                </a>
             </nav>
 
             <!-- Mobile Hamburger -->
-            <button class="lg:hidden text-white p-2 -mr-2 cursor-pointer z-50" onclick="toggleMenu()">
-                <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+            <button class="lg:hidden text-txt p-2 -mr-2 cursor-pointer z-50" onclick="toggleMenu()" aria-label="Menu">
+                <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
             </button>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-40 flex-col justify-center items-center space-y-6 pt-12">
-            <button type="button" onclick="navigateTo('view-home')" class="text-2xl font-display uppercase tracking-widest text-white hover:text-trs-red w-full py-4 text-center cursor-pointer">Home</button>
-            <button type="button" onclick="scrollToSection('studio-gallery')" class="text-2xl font-display uppercase tracking-widest text-white hover:text-trs-red w-full py-4 text-center cursor-pointer">Explore Studio</button>
-            <button type="button" onclick="navigateToAI('audio')" class="text-2xl font-display uppercase tracking-widest text-trs-red hover:text-white w-full py-4 text-center cursor-pointer">AI Mix & Master</button>
-            <button type="button" onclick="navigateToAI('cover')" class="text-2xl font-display uppercase tracking-widest text-trs-red hover:text-white w-full py-4 text-center cursor-pointer">AI Cover Art</button>
-            <button type="button" onclick="navigateTo('view-rates')" class="text-2xl font-display uppercase tracking-widest text-white hover:text-trs-red w-full py-4 text-center cursor-pointer">Rates & Booking</button>
-            <button type="button" onclick="scrollToSection('location')" class="text-2xl font-display uppercase tracking-widest text-white hover:text-trs-red w-full py-4 text-center cursor-pointer">Location</button>
-            <a href="https://beachside-premium.vercel.app" target="_blank" onclick="toggleMenu()" class="text-2xl font-display uppercase tracking-widest text-red-400 hover:text-white w-full py-4 text-center block cursor-pointer">✦ Premium Studio</a>
-            <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" onclick="toggleMenu()" class="bg-trs-red text-white px-12 py-4 mt-4 font-display text-xl uppercase tracking-widest hover:bg-white hover:text-black transition-colors rounded-lg cursor-pointer">Book Now</a>
-        </div>
     </header>
+
+
+    <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden fixed inset-0 mobile-menu z-30 flex-col justify-center items-center px-6 pt-24 pb-8 overflow-y-auto">
+            <button type="button" onclick="navigateTo('view-home')" class="mobile-link cursor-pointer">Home</button>
+            <button type="button" onclick="scrollToSection('studio-gallery')" class="mobile-link cursor-pointer">Explore Studio</button>
+            <button type="button" onclick="navigateToAI('audio')" class="mobile-link is-accent cursor-pointer">AI Mix &amp; Master</button>
+            <button type="button" onclick="navigateToAI('cover')" class="mobile-link is-accent cursor-pointer">AI Cover Art</button>
+            <button type="button" onclick="navigateTo('view-rates')" class="mobile-link cursor-pointer">Rates &amp; Booking</button>
+            <button type="button" onclick="scrollToSection('location')" class="mobile-link cursor-pointer">Location</button>
+            <a href="https://beachside-premium.vercel.app" target="_blank" onclick="toggleMenu()" class="mobile-link is-accent block cursor-pointer">Premium Studio</a>
+            <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" onclick="toggleMenu()" class="btn-grad mt-6 px-12 py-4 font-display text-lg uppercase tracking-[0.18em] cursor-pointer">Book Now</a>
+        </div>
 
     <!-- ================= VIEW: HOME ================= -->
     <div id="view-home" class="view-section active">
         <!-- Hero -->
-        <section class="hero-bg flex flex-col items-center justify-center text-center px-6 relative overflow-hidden pt-[72px] pb-4 md:pt-20 md:pb-5">
-            <div class="hero-overlay"></div>
-            <div class="relative z-10 max-w-4xl mx-auto">
-                <div class="relative inline-block mb-4 md:mb-6">
-                    <div class="absolute -inset-6 bg-trs-red rounded-full blur-3xl opacity-30 z-0 scale-150 pointer-events-none"></div>
+        <section class="hero flex flex-col items-center justify-center text-center px-5 sm:px-6 relative pt-[96px] md:pt-[110px] pb-8 md:pb-10">
+            <div class="hero-inner max-w-4xl mx-auto">
+                <div class="relative inline-block mb-4 md:mb-6 hero-anim">
+                    <div class="absolute -inset-6 rounded-full blur-3xl opacity-40 z-0 scale-150 pointer-events-none" style="background: radial-gradient(circle, rgba(59,130,246,0.45) 0%, rgba(139,92,246,0.28) 45%, transparent 70%);"></div>
                     <div class="crest-frame z-10">
                         <img src="1000049066.png" alt="Beachside Studios crest">
                     </div>
                 </div>
-                
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight leading-none mb-3 md:mb-4">
-                    Stop Just Recording.<br><span class="text-trs-red">Start Making History.</span>
+
+                <h1 class="hero-anim hero-d1 font-display font-bold uppercase tracking-tight leading-[0.98] mb-3 md:mb-4 text-[2rem] sm:text-5xl lg:text-6xl text-txt">
+                    Stop Just Recording.<br><span class="grad-text">Start Making History.</span>
                 </h1>
-                <p class="text-sm sm:text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-4 md:mb-6 font-light tracking-wide px-2">
+                <p class="hero-anim hero-d2 lead text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-6 md:mb-8 tracking-wide px-1">
                     From raw demos to radio-ready masters, Beachside Studios provides the tools, privacy, and precision your music deserves.
                 </p>
-                <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:gap-3 md:gap-4 justify-center">
-                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="bg-trs-red text-white px-2 py-3 sm:px-10 md:py-4 font-display font-bold text-[13px] sm:text-base md:text-lg uppercase tracking-wide sm:tracking-widest hover:bg-white hover:text-trs-dark transition w-full sm:w-auto cursor-pointer whitespace-nowrap">Book Session</a>
-                    <button type="button" onclick="scrollToSection('studio-gallery')" class="border border-white text-white px-2 py-3 sm:px-10 md:py-4 font-display font-bold text-[13px] sm:text-base md:text-lg uppercase tracking-wide sm:tracking-widest hover:bg-white hover:text-black transition w-full sm:w-auto cursor-pointer whitespace-nowrap">Explore Studio</button>
+                <div class="hero-anim hero-d3 grid grid-cols-1 sm:flex sm:flex-row gap-3 md:gap-4 justify-center">
+                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-grad px-8 py-3.5 md:py-4 font-display font-bold text-sm md:text-base uppercase tracking-[0.18em] cursor-pointer">Book Session</a>
+                    <button type="button" onclick="scrollToSection('studio-gallery')" class="btn-ghost px-8 py-3.5 md:py-4 font-display font-bold text-sm md:text-base uppercase tracking-[0.18em] cursor-pointer">Explore Studio</button>
                 </div>
             </div>
         </section>
 
         <!-- Offers: new client special + 4-hour no-engineer deal -->
-        <section class="bg-trs-red text-white">
-            <div class="max-w-6xl mx-auto grid md:grid-cols-2 md:divide-x md:divide-white/25">
+        <section class="offers-band">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 md:py-8 grid gap-4 md:gap-5 md:grid-cols-2 items-stretch">
                 <!-- New Client Special -->
-                <div class="order-2 md:order-1 px-6 pr-20 sm:pr-6 py-4 flex flex-col items-center justify-center gap-y-2 text-center">
-                    <p class="font-display font-bold uppercase tracking-widest text-sm md:text-base">
+                <div class="card card-flat relative overflow-hidden order-2 md:order-1 px-6 sm:px-8 py-6 flex flex-col items-center justify-center gap-3 text-center">
+                    <span class="absolute inset-y-0 left-0 w-1" style="background: linear-gradient(180deg,#f59e0b,rgba(245,158,11,0))" aria-hidden="true"></span>
+                    <p class="font-display font-bold uppercase tracking-wide text-txt text-base sm:text-lg md:text-xl leading-tight">
                         New clients: <span class="whitespace-nowrap">$20 off</span> your first 3-hour session with engineer
                     </p>
-                    <p class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold">
-                        Code <span class="bg-black text-white px-2 py-0.5 tracking-[0.3em]">FIRST20</span>
-                        <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="ml-2 font-bold uppercase tracking-widest underline underline-offset-4 hover:text-black transition">Claim it</a>
+                    <p class="text-xs md:text-sm uppercase tracking-[0.2em] text-soft font-bold flex items-center gap-x-2 gap-y-1 flex-wrap justify-center">
+                        Code <span class="inline-block text-white px-2.5 py-1 rounded-md tracking-[0.3em] font-urban text-xs md:text-sm leading-none" style="background-image: var(--grad-cta);">FIRST20</span>
+                        <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="ml-1 text-acct uppercase tracking-widest underline decoration-accent/60 underline-offset-4 hover:text-white transition">Claim it</a>
                     </p>
                 </div>
                 <!-- 4-hour deal: $120, no engineer -->
-                <div class="order-1 md:order-2 deal-panel border-b border-white/15 md:border-b-0">
+                <div class="deal-panel order-1 md:order-2">
                     <div class="deal-border" aria-hidden="true"></div>
-                    <div class="deal-inner flex flex-col sm:flex-row items-center justify-center gap-x-5 md:gap-x-6 lg:gap-x-8 gap-y-3 px-6 py-4 md:py-5 text-center">
+                    <div class="deal-inner h-full flex flex-col sm:flex-row items-center justify-center gap-x-5 md:gap-x-6 lg:gap-x-8 gap-y-3 px-6 py-6 md:py-7 text-center">
                         <div class="deal-glow" aria-hidden="true"></div>
                         <div class="deal-sweep" aria-hidden="true"></div>
                         <div class="relative z-10">
-                            <p class="font-display font-bold uppercase tracking-[0.22em] text-xs sm:text-sm md:text-base text-white/90">4 Hours, No Engineer &mdash;</p>
-                            <p class="deal-price text-6xl md:text-7xl lg:text-8xl mt-1">$120</p>
-                            <p class="text-xs sm:text-sm md:text-base text-gray-300 tracking-wide mt-1.5">$50 to book, $70 at the session.</p>
+                            <p class="font-display font-bold uppercase tracking-[0.22em] text-xs sm:text-sm md:text-base text-txt/90">4 Hours, No Engineer &mdash;</p>
+                            <p class="deal-price text-6xl md:text-7xl lg:text-8xl mt-1 text-white">$120</p>
+                            <p class="text-xs sm:text-sm md:text-base text-soft tracking-wide mt-1.5">$50 to book, $70 at the session.</p>
                         </div>
-                        <a href="https://BeachSideRecording.as.me/?appointmentType=60502238" target="_blank" rel="noopener noreferrer" class="deal-cta relative z-10 shrink-0 bg-trs-red text-white px-8 py-4 md:px-9 md:py-5 font-display font-bold uppercase tracking-[0.2em] text-sm md:text-lg hover:bg-white hover:text-trs-dark transition-colors">Book Now</a>
+                        <a href="https://BeachSideRecording.as.me/?appointmentType=60502238" target="_blank" rel="noopener noreferrer" class="deal-cta btn-grad relative z-10 shrink-0 px-8 py-4 md:px-9 md:py-5 font-display font-bold uppercase tracking-[0.2em] text-sm md:text-lg">Book Now</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- About -->
-        <section id="about" class="py-24 bg-black px-6">
-            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-6 relative">
+        <section id="about" class="section">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 md:gap-14 items-center">
+                <div class="reveal">
+                    <h2 class="h2 relative">
                         Who We Are
-                        <span class="absolute -bottom-2 left-0 w-20 h-1 bg-trs-red"></span>
+                        <span class="h-rule mt-4"></span>
                     </h2>
-                    <p class="text-gray-400 leading-relaxed mb-6 text-lg mt-6">
-                        Beachside Studios is a premium private recording facility located in the heart of Inglewood, CA. We blend state-of-the-art technology with a highly creative environment. 
+                    <p class="lead mt-7 mb-6 text-base md:text-lg">
+                        Beachside Studios is a premium private recording facility located in the heart of Inglewood, CA. We blend state-of-the-art technology with a highly creative environment.
                     </p>
-                    <div class="grid grid-cols-2 gap-8 mt-8 border-t border-white/10 pt-8">
-                        <div><h3 class="text-trs-red font-display text-2xl uppercase tracking-wider mb-2">Mission</h3><p class="text-sm text-gray-500">To design lasting moments and pristine audio by inspiring creatives.</p></div>
-                        <div><h3 class="text-trs-red font-display text-2xl uppercase tracking-wider mb-2">Vision</h3><p class="text-sm text-gray-500">Through fearless expression, we change the world's perspective.</p></div>
+                    <div class="grid grid-cols-2 gap-6 sm:gap-8 mt-8 border-t border-line/70 pt-7">
+                        <div>
+                            <h3 class="text-accent2 font-display text-xl md:text-2xl uppercase tracking-wider mb-2">Mission</h3>
+                            <p class="text-sm text-soft leading-relaxed">To design lasting moments and pristine audio by inspiring creatives.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-accent2 font-display text-xl md:text-2xl uppercase tracking-wider mb-2">Vision</h3>
+                            <p class="text-sm text-soft leading-relaxed">Through fearless expression, we change the world's perspective.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="relative rounded-lg border border-white/5 overflow-hidden">
-                    <img src="20260330_050857.jpg" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                <div class="relative tile-frame reveal reveal-d1">
+                    <img src="20260330_050857.jpg" alt="Beachside Studios control room" class="w-full h-64 sm:h-80 lg:h-[420px] object-cover" loading="lazy">
+                    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(27,43,80,0) 45%, rgba(27,43,80,0.55) 100%);"></div>
                 </div>
             </div>
         </section>
 
         <!-- Studio Gallery -->
-        <section id="studio-gallery" class="py-24 bg-trs-dark px-6">
+        <section id="studio-gallery" class="section section-alt">
             <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-4 relative inline-block">The Studio<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-trs-red"></span></h2>
+                <div class="text-center mb-10 md:mb-14 reveal">
+                    <h2 class="h2 inline-block relative">The Studio</h2>
+                    <span class="h-rule h-rule-center mt-4"></span>
                 </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <img src="studio-lounge.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Studio Lounge with Projection">
-                    <img src="studio-mixing.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Mixing Session">
-                    <img src="studio-neon.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Neon Studio Setup">
-                    <img src="studio-booth.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Vocal Booth with Neon Light at Beachside Studios">
-                    <img src="studio-laser.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Laser Studio Ambiance">
-                    <img src="Screenshot_20260331_125554_Gallery.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="20260330_050857.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="20260402_044854.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="20260329_011756.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="20260330_154418_0000.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition grayscale hover:grayscale-0 cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="1758005320844.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Gallery">
-                    <img src="studio-vinyl-wall.jpg" class="w-full h-64 object-cover border border-white/5 hover:border-trs-red transition cursor-pointer" loading="lazy" alt="Vintage Vinyl Wall at Beachside Studios">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                    <img src="studio-lounge.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Studio Lounge with Projection">
+                    <img src="studio-mixing.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Mixing Session">
+                    <img src="studio-neon.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Neon Studio Setup">
+                    <img src="studio-booth.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Vocal Booth with Neon Light at Beachside Studios">
+                    <img src="studio-laser.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Laser Studio Ambiance">
+                    <img src="Screenshot_20260331_125554_Gallery.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="20260330_050857.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="20260402_044854.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="20260329_011756.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="20260330_154418_0000.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="1758005320844.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Gallery">
+                    <img src="studio-vinyl-wall.jpg" class="tile w-full h-60 md:h-64 object-cover cursor-pointer" loading="lazy" alt="Vintage Vinyl Wall at Beachside Studios">
                 </div>
             </div>
         </section>
 
         <!-- Reviews -->
-        <section id="reviews" class="py-24 bg-black border-y border-white/5">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-4 relative inline-block">Accolades<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-trs-red"></span></h2>
+        <section id="reviews" class="section">
+            <div class="container mx-auto">
+                <div class="text-center mb-10 md:mb-14 reveal">
+                    <h2 class="h2 inline-block relative">Accolades</h2>
+                    <span class="h-rule h-rule-center mt-4"></span>
                 </div>
-                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
-                    <div class="p-8 border-l-2 border-trs-red bg-trs-gray shadow-xl hover:translate-x-1 transition-transform">
-                        <div class="flex gap-1 mb-6 text-trs-red"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
-                        <p class="text-gray-400 font-light italic mb-6 leading-relaxed">"Amazing studio, the quality and professionalism here is top tier. This is definitely a hidden gem in LA."</p>
-                        <p class="font-display uppercase tracking-widest text-white text-sm">— Carlos Perez</p>
-                    </div>
-                    <div class="p-8 border-l-2 border-trs-red bg-trs-gray shadow-xl hover:translate-x-1 transition-transform">
-                        <div class="flex gap-1 mb-6 text-trs-red"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
-                        <p class="text-gray-400 font-light italic mb-6 leading-relaxed">"The best engineering experience I've had! They get the job done and are very professional."</p>
-                        <p class="font-display uppercase tracking-widest text-white text-sm">— K TF</p>
-                    </div>
-                    <div class="p-8 border-l-2 border-trs-red bg-trs-gray shadow-xl hover:translate-x-1 transition-transform">
-                        <div class="flex gap-1 mb-6 text-trs-red"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
-                        <p class="text-gray-400 font-light italic mb-6 leading-relaxed">"Great experience, the final mix is amazing. They helped us get the exact sound we were looking for."</p>
-                        <p class="font-display uppercase tracking-widest text-white text-sm">— Javier T</p>
-                    </div>
+                <div class="grid md:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
+                    <figure class="card p-7 md:p-8 reveal">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex gap-1 text-gold">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <i data-lucide="quote" class="w-6 h-6 text-accent2/50"></i>
+                        </div>
+                        <blockquote class="text-soft text-[0.95rem] leading-relaxed mb-6">"Amazing studio, the quality and professionalism here is top tier. This is definitely a hidden gem in LA."</blockquote>
+                        <figcaption class="font-cond uppercase tracking-[0.18em] text-txt text-sm border-t border-line/70 pt-4">— Carlos Perez</figcaption>
+                    </figure>
+                    <figure class="card p-7 md:p-8 reveal reveal-d1">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex gap-1 text-gold">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <i data-lucide="quote" class="w-6 h-6 text-accent2/50"></i>
+                        </div>
+                        <blockquote class="text-soft text-[0.95rem] leading-relaxed mb-6">"The best engineering experience I've had! They get the job done and are very professional."</blockquote>
+                        <figcaption class="font-cond uppercase tracking-[0.18em] text-txt text-sm border-t border-line/70 pt-4">— K TF</figcaption>
+                    </figure>
+                    <figure class="card p-7 md:p-8 reveal reveal-d2">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex gap-1 text-gold">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <i data-lucide="quote" class="w-6 h-6 text-accent2/50"></i>
+                        </div>
+                        <blockquote class="text-soft text-[0.95rem] leading-relaxed mb-6">"Great experience, the final mix is amazing. They helped us get the exact sound we were looking for."</blockquote>
+                        <figcaption class="font-cond uppercase tracking-[0.18em] text-txt text-sm border-t border-line/70 pt-4">— Javier T</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
         <!-- Yachty Intro -->
-        <section class="py-24 bg-trs-gray px-6 border-b border-white/5">
-            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-4">Meet <span class="text-trs-red">Yachty</span></h2>
-                    <h3 class="text-lg text-white/70 font-display uppercase tracking-widest mb-6">Your Intelligent 24/7 Studio Concierge</h3>
-                    <p class="text-gray-400 leading-relaxed mb-6">Imagine having a dedicated studio manager who never sleeps, never takes a day off, and knows every inch of the facility—inside and out. That's Yachty.</p>
-                    <p class="text-gray-400 leading-relaxed mb-8">Whether you need a breakdown of our Neumann vocal chain, want to check what hours we're open, or you're ready to lock in a session at 3 AM, Yachty is your virtual concierge built right into the site. Ask about our rates, our gear, our location, or just say what's up.</p>
-                    <button type="button" onclick="openChat()" class="bg-trs-red text-white px-8 py-4 font-display font-bold uppercase tracking-widest hover:bg-white hover:text-trs-dark transition cursor-pointer flex items-center gap-3"><i data-lucide="message-circle" class="w-5 h-5"></i> Start Chatting</button>
+        <section class="section section-alt">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="h2 mb-4">Meet <span class="grad-text">Yachty</span></h2>
+                    <h3 class="text-sm sm:text-base text-accent2 font-cond font-semibold uppercase tracking-[0.2em] mb-6">Your Intelligent 24/7 Studio Concierge</h3>
+                    <p class="lead mb-5">Imagine having a dedicated studio manager who never sleeps, never takes a day off, and knows every inch of the facility—inside and out. That's Yachty.</p>
+                    <p class="lead mb-8">Whether you need a breakdown of our Neumann vocal chain, want to check what hours we're open, or you're ready to lock in a session at 3 AM, Yachty is your virtual concierge built right into the site. Ask about our rates, our gear, our location, or just say what's up.</p>
+                    <button type="button" onclick="openChat()" class="btn-grad px-7 py-3.5 font-display font-bold uppercase tracking-[0.18em] text-sm cursor-pointer">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> Start Chatting
+                    </button>
                 </div>
-                <div class="flex justify-center">
-                    <div class="relative w-64 h-64">
-                        <div class="absolute inset-0 border-2 border-trs-red rounded-full animate-[spin_8s_linear_infinite] border-t-transparent"></div>
-                        <div class="absolute inset-0 flex items-center justify-center bg-trs-dark rounded-full border-4 border-trs-red shadow-[0_0_40px_rgba(204,0,0,0.4)]"><i data-lucide="bot" class="w-20 h-20 text-white"></i></div>
+                <div class="flex justify-center reveal reveal-d1">
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+                        <div class="absolute inset-0 rounded-full border-2 border-transparent animate-[spin_9s_linear_infinite]" style="border-top-color:#60a5fa;border-right-color:rgba(139,92,246,0.8);"></div>
+                        <div class="absolute inset-3 flex items-center justify-center rounded-full border border-line shadow-[0_0_60px_rgba(59,130,246,0.35)]" style="background: radial-gradient(circle at 30% 20%, #2b4676 0%, #1b2b50 70%);">
+                            <i data-lucide="bot" class="w-20 h-20 text-accent2"></i>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NEW: Dedicated AI Highlights Section -->
-        <section class="py-24 bg-black border-b border-white/5">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl md:text-4xl font-display font-bold uppercase tracking-wide text-white mb-4">The AI Creator Suite</h2>
-                <p class="text-gray-500 max-w-2xl mx-auto mb-10">Accelerate your workflow with our advanced browser-based tools. Polish your tracks and generate unique album artwork instantly.</p>
-                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Dedicated AI Highlights Section -->
+        <section class="section">
+            <div class="container mx-auto text-center">
+                <div class="reveal">
+                    <h2 class="h2 mb-4">The AI Creator Suite</h2>
+                    <span class="h-rule h-rule-center mb-5"></span>
+                    <p class="lead text-sm md:text-base max-w-2xl mx-auto mb-10 md:mb-12">Accelerate your workflow with our advanced browser-based tools. Polish your tracks and generate unique album artwork instantly.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
                     <!-- Audio Card -->
-                    <div class="bg-trs-dark p-10 border border-white/10 hover:border-trs-red transition flex flex-col items-center shadow-xl rounded-xl">
-                        <i data-lucide="audio-lines" class="w-14 h-14 text-trs-red mb-6"></i>
-                        <h3 class="text-2xl font-display uppercase tracking-widest text-white mb-4">AI Mix & Master Engine</h3>
-                        <p class="text-gray-400 mb-8 text-sm leading-relaxed font-light text-center">Upload your raw track. Our engine automatically applies a "smooth as butter" EQ curve, glues it with light compression, and masters it to industry-standard streaming levels securely on your device.</p>
-                        <button type="button" onclick="navigateToAI('audio')" class="mt-auto border border-trs-red bg-trs-red text-white hover:bg-white hover:text-black transition px-8 py-4 font-display font-bold uppercase tracking-widest text-sm w-full cursor-pointer shadow-[0_0_15px_rgba(204,0,0,0.3)]">Open Audio Engine</button>
+                    <div class="card p-8 md:p-10 flex flex-col items-center reveal">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-line" style="background: radial-gradient(circle at 30% 20%, #2b4676 0%, #1b2b50 80%);">
+                            <i data-lucide="audio-lines" class="w-8 h-8 text-accent2"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-display uppercase tracking-widest text-txt mb-4">AI Mix &amp; Master Engine</h3>
+                        <p class="text-soft mb-8 text-sm leading-relaxed font-light text-center">Upload your raw track. Our engine automatically applies a "smooth as butter" EQ curve, glues it with light compression, and masters it to industry-standard streaming levels securely on your device.</p>
+                        <button type="button" onclick="navigateToAI('audio')" class="btn-grad mt-auto px-8 py-3.5 font-display font-bold uppercase tracking-widest text-sm w-full cursor-pointer">Open Audio Engine</button>
                     </div>
                     <!-- Cover Art Card -->
-                    <div class="bg-trs-dark p-10 border border-white/10 hover:border-trs-red transition flex flex-col items-center shadow-xl rounded-xl">
-                        <i data-lucide="image" class="w-14 h-14 text-trs-red mb-6"></i>
-                        <h3 class="text-2xl font-display uppercase tracking-widest text-white mb-4">Cover Artwork Generator</h3>
-                        <p class="text-gray-400 mb-8 text-sm leading-relaxed font-light text-center">Generate unique, royalty-free cover art using advanced AI. Stamp it with your Artist Name, Song Title, and the official Parental Advisory explicit content logo.</p>
-                        <button type="button" onclick="navigateToAI('cover')" class="mt-auto border border-trs-red bg-trs-red text-white hover:bg-white hover:text-black transition px-8 py-4 font-display font-bold uppercase tracking-widest text-sm w-full cursor-pointer shadow-[0_0_15px_rgba(204,0,0,0.3)]">Open Cover Art Lab</button>
+                    <div class="card p-8 md:p-10 flex flex-col items-center reveal reveal-d1">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-line" style="background: radial-gradient(circle at 30% 20%, #2b4676 0%, #1b2b50 80%);">
+                            <i data-lucide="image" class="w-8 h-8 text-purple"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-display uppercase tracking-widest text-txt mb-4">Cover Artwork Generator</h3>
+                        <p class="text-soft mb-8 text-sm leading-relaxed font-light text-center">Generate unique, royalty-free cover art using advanced AI. Stamp it with your Artist Name, Song Title, and the official Parental Advisory explicit content logo.</p>
+                        <button type="button" onclick="navigateToAI('cover')" class="btn-grad mt-auto px-8 py-3.5 font-display font-bold uppercase tracking-widest text-sm w-full cursor-pointer">Open Cover Art Lab</button>
                     </div>
                 </div>
             </div>
@@ -405,49 +905,49 @@
     </div>
 
     <!-- ================= VIEW: AI ENGINE ================= -->
-    <div id="view-ai" class="view-section pt-24 pb-12 px-6 min-h-screen bg-trs-dark">
+    <div id="view-ai" class="view-section pt-28 pb-16 px-5 sm:px-6 min-h-screen">
         <div class="max-w-5xl mx-auto">
             <!-- Tabs -->
-            <div class="flex gap-4 border-b border-white/10 mb-8 justify-center">
-                <button type="button" onclick="switchTab('audio')" id="btn-audio" class="pb-4 px-4 font-display uppercase tracking-widest text-trs-red border-b-2 border-trs-red transition cursor-pointer">AI Mix & Master</button>
-                <button type="button" onclick="switchTab('cover')" id="btn-cover" class="pb-4 px-4 font-display uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition cursor-pointer">Cover Art Lab</button>
+            <div class="flex gap-2 sm:gap-4 border-b border-line mb-8 justify-center">
+                <button type="button" onclick="switchTab('audio')" id="btn-audio" class="pb-4 px-3 sm:px-4 font-display uppercase tracking-widest text-accent2 border-b-2 border-accent2 transition cursor-pointer">AI Mix &amp; Master</button>
+                <button type="button" onclick="switchTab('cover')" id="btn-cover" class="pb-4 px-3 sm:px-4 font-display uppercase tracking-widest text-txt2 border-b-2 border-transparent hover:text-txt transition cursor-pointer">Cover Art Lab</button>
             </div>
 
             <!-- Audio Tab -->
-            <div id="tab-audio" class="bg-[#080808] border border-white/10 rounded-xl p-6 md:p-10 relative shadow-2xl">
-                <div class="absolute top-0 right-0 bg-trs-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-tr-xl">v3.0 Smooth Master API</div>
-                
-                <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div id="tab-audio" class="card p-5 sm:p-8 md:p-10 relative">
+                <div class="absolute top-0 right-0 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl-lg" style="background-image: var(--grad-cta);">v3.0 Smooth Master API</div>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                     <div>
-                        <h2 class="text-3xl font-display font-bold uppercase tracking-widest text-white mb-4">Automated Studio Polish</h2>
-                        <p class="text-gray-400 mb-6 text-sm leading-relaxed font-light">Upload your raw track. We apply a smooth EQ curve (cuts mud, adds air), glue compression, key detection, and master to standard streaming loudness (-1.0dBTP) 100% securely on your device.</p>
-                        
-                        <div id="audio-error" class="hidden bg-red-900/20 border border-red-500/50 text-red-200 text-xs p-4 mb-4 rounded-lg">❌ File too large or unsupported. Max 20MB.</div>
-                        <div id="drop-zone" class="border-2 border-dashed border-gray-700 rounded-lg p-10 text-center cursor-pointer hover:border-trs-red transition bg-black/50 relative">
+                        <h2 class="text-2xl md:text-3xl font-display font-bold uppercase tracking-widest text-txt mb-4 mt-4">Automated Studio Polish</h2>
+                        <p class="text-soft mb-6 text-sm leading-relaxed font-light">Upload your raw track. We apply a smooth EQ curve (cuts mud, adds air), glue compression, key detection, and master to standard streaming loudness (-1.0dBTP) 100% securely on your device.</p>
+
+                        <div id="audio-error" class="hidden bg-bad/10 border border-bad/40 text-red-200 text-xs p-4 mb-4 rounded-xl">File too large or unsupported. Max 20MB.</div>
+                        <div id="drop-zone" class="drop-zone p-8 sm:p-10 text-center cursor-pointer relative">
                             <input type="file" id="audio-input" accept="audio/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                            <i data-lucide="upload" class="w-10 h-10 mx-auto text-gray-500 mb-3"></i>
-                            <p class="text-white font-display uppercase tracking-widest text-sm">Drop Audio or Click to Upload</p>
+                            <i data-lucide="upload" class="w-10 h-10 mx-auto text-accent2 mb-3"></i>
+                            <p class="text-txt font-display uppercase tracking-widest text-sm">Drop Audio or Click to Upload</p>
                         </div>
-                        <div id="audio-processing" class="hidden mt-6 bg-black p-6 border border-trs-red rounded-lg">
-                            <div class="flex justify-between text-xs font-mono uppercase tracking-wider mb-2"><span class="text-trs-red" id="status-text">Processing...</span><span id="progress-percent">0%</span></div>
-                            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden mb-4"><div id="progress-bar" class="bg-trs-red h-1 transition-all" style="width:0%"></div></div>
+                        <div id="audio-processing" class="hidden mt-6 p-6 border border-accent/40 rounded-xl" style="background: rgba(22,36,74,0.7);">
+                            <div class="flex justify-between text-xs font-mono uppercase tracking-wider mb-2"><span class="text-accent2" id="status-text">Processing...</span><span class="text-soft" id="progress-percent">0%</span></div>
+                            <div class="w-full bg-panel h-1.5 rounded-full overflow-hidden mb-4"><div id="progress-bar" class="h-1.5 rounded-full transition-all" style="width:0%; background-image: linear-gradient(90deg,#3b82f6,#8b5cf6);"></div></div>
                         </div>
-                        <div id="audio-result" class="hidden mt-6 bg-black/30 p-6 rounded-lg border border-white/5">
+                        <div id="audio-result" class="hidden mt-6 p-6 rounded-xl border border-line" style="background: rgba(22,36,74,0.55);">
                             <div class="grid grid-cols-3 gap-4 text-center text-xs uppercase tracking-wider mb-4">
-                                <div><p class="text-gray-500 mb-1">Original Peak</p><p class="text-white font-bold text-lg" id="orig-peak">-</p></div>
-                                <div><p class="text-gray-500 mb-1">Mastered Peak</p><p class="text-green-500 font-bold text-lg">-1.0dB</p></div>
-                                <div><p class="text-gray-500 mb-1">Key</p><p class="text-trs-red font-bold text-lg" id="orig-key">-</p></div>
+                                <div><p class="text-soft mb-1">Original Peak</p><p class="text-txt font-bold text-lg" id="orig-peak">-</p></div>
+                                <div><p class="text-soft mb-1">Mastered Peak</p><p class="text-good font-bold text-lg">-1.0dB</p></div>
+                                <div><p class="text-soft mb-1">Key</p><p class="text-acct font-bold text-lg" id="orig-key">-</p></div>
                             </div>
-                            <div class="my-4"><p class="text-xs text-trs-red uppercase tracking-widest mb-2">Listen to Preview:</p><audio id="preview-player" controls class="w-full h-10 bg-trs-gray rounded"></audio></div>
-                            <a id="download-master" href="#" download="Beachside_Master.wav" class="block w-full bg-trs-red text-white py-4 text-center font-display font-bold uppercase tracking-widest hover:bg-white hover:text-trs-dark transition cursor-pointer mb-3 shadow-[0_0_15px_rgba(204,0,0,0.3)]">Download Master</a>
-                            <button type="button" onclick="resetAudio()" class="w-full text-gray-500 text-xs uppercase tracking-widest hover:text-white py-2 cursor-pointer">Process Another File</button>
+                            <div class="my-4"><p class="text-xs text-acct uppercase tracking-widest mb-2">Listen to Preview:</p><audio id="preview-player" controls class="w-full h-10 rounded"></audio></div>
+                            <a id="download-master" href="#" download="Beachside_Master.wav" class="btn-grad block w-full py-4 text-center font-display font-bold uppercase tracking-widest cursor-pointer mb-3">Download Master</a>
+                            <button type="button" onclick="resetAudio()" class="w-full text-soft text-xs uppercase tracking-widest hover:text-txt py-2 cursor-pointer">Process Another File</button>
                         </div>
                     </div>
-                    <div class="hidden md:flex items-center justify-center bg-black/50 h-full border border-white/5 p-8 relative rounded-xl">
-                        <i data-lucide="audio-lines" class="w-32 h-32 text-gray-800"></i>
+                    <div class="hidden md:flex items-center justify-center h-full border border-line p-8 relative rounded-xl overflow-hidden" style="background: radial-gradient(circle at 50% 30%, #22396a 0%, #16244a 70%);">
+                        <i data-lucide="audio-lines" class="w-32 h-32 text-[#2c426f]"></i>
                         <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-24 h-24 border border-trs-red rounded-full flex items-center justify-center animate-[ping_3s_infinite]">
-                                <i data-lucide="activity" class="w-10 h-10 text-trs-red"></i>
+                            <div class="w-24 h-24 border border-accent/70 rounded-full flex items-center justify-center animate-[ping_3s_infinite]">
+                                <i data-lucide="activity" class="w-10 h-10 text-accent2"></i>
                             </div>
                         </div>
                     </div>
@@ -455,17 +955,17 @@
             </div>
 
             <!-- Cover Art Tab -->
-            <div id="tab-cover" class="hidden bg-[#080808] border border-white/10 rounded-xl p-6 md:p-10 shadow-2xl relative">
-                <div class="absolute top-0 right-0 bg-trs-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-tr-xl">Generative Engine</div>
-                <h2 class="text-3xl font-display font-bold uppercase tracking-widest text-white mb-4">Cover Art Lab</h2>
-                <p class="text-gray-400 mb-6 text-sm leading-relaxed font-light">Generate unique artwork with clean, modern typography perfectly blended into your image. Choose your style and officially stamp it with the Parental Advisory logo.</p>
-                
-                <div class="grid md:grid-cols-2 gap-10">
+            <div id="tab-cover" class="hidden card p-5 sm:p-8 md:p-10 relative">
+                <div class="absolute top-0 right-0 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl-lg" style="background-image: var(--grad-cta);">Generative Engine</div>
+                <h2 class="text-2xl md:text-3xl font-display font-bold uppercase tracking-widest text-txt mb-4 mt-4">Cover Art Lab</h2>
+                <p class="text-soft mb-6 text-sm leading-relaxed font-light">Generate unique artwork with clean, modern typography perfectly blended into your image. Choose your style and officially stamp it with the Parental Advisory logo.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-10">
                     <div class="space-y-5">
                         <!-- Art Style Selection -->
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Art Style</label>
-                            <select id="art-style-select" class="w-full bg-black border border-gray-700 rounded-lg p-3 text-white text-sm focus:border-trs-red focus:outline-none">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2" for="art-style-select">Art Style</label>
+                            <select id="art-style-select" class="field w-full p-3 text-sm">
                                 <option value="Cinematic, 8k resolution, highly detailed">Cinematic / Realism</option>
                                 <option value="Synthwave style, neon, retro 80s">Synthwave / Neon</option>
                                 <option value="Cyberpunk style, dark gritty neon city">Cyberpunk</option>
@@ -473,26 +973,26 @@
                                 <option value="Anime style, vibrant colors, 2d art">Anime / Illustrative</option>
                             </select>
                         </div>
-                        
+
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Visual Prompt</label>
-                            <textarea id="art-prompt" rows="3" class="w-full bg-black border border-gray-700 rounded-lg p-4 text-white text-sm focus:border-trs-red focus:outline-none" placeholder="e.g. A gorgeous model walking down neon streets, raining money, cinematic"></textarea>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2" for="art-prompt">Visual Prompt</label>
+                            <textarea id="art-prompt" rows="3" class="field w-full p-4 text-sm" placeholder="e.g. A gorgeous model walking down neon streets, raining money, cinematic"></textarea>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line/70 pt-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Artist Name</label>
-                                <input type="text" id="art-text-top" class="w-full bg-black border border-gray-700 rounded-lg p-3 text-white text-sm focus:border-trs-red focus:outline-none font-bold" placeholder="Optional">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2" for="art-text-top">Artist Name</label>
+                                <input type="text" id="art-text-top" class="field w-full p-3 text-sm font-bold" placeholder="Optional">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Song Title</label>
-                                <input type="text" id="art-text-bottom" class="w-full bg-black border border-gray-700 rounded-lg p-3 text-white text-sm focus:border-trs-red focus:outline-none font-bold" placeholder="Optional">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2" for="art-text-bottom">Song Title</label>
+                                <input type="text" id="art-text-bottom" class="field w-full p-3 text-sm font-bold" placeholder="Optional">
                             </div>
                         </div>
-                        
+
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Typography Font</label>
-                            <select id="art-font-select" class="w-full bg-black border border-gray-700 rounded-lg p-3 text-white text-sm focus:border-trs-red focus:outline-none">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2" for="art-font-select">Typography Font</label>
+                            <select id="art-font-select" class="field w-full p-3 text-sm">
                                 <option value="Anton">Anton (Block)</option>
                                 <option value="Oswald">Oswald (Urban)</option>
                                 <option value="Bebas Neue">Bebas Neue (Tall)</option>
@@ -500,10 +1000,10 @@
                                 <option value="Sigmar One">Sigmar One (Impact)</option>
                             </select>
                         </div>
-                        
-                        <div class="grid grid-cols-2 gap-4">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Artist Color</label>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2">Artist Color</label>
                                 <div class="flex gap-2 flex-wrap">
                                     <button type="button" onclick="selectTopColor('#FFF5E1', this)" class="top-color-btn color-btn bg-[#FFF5E1] selected"></button>
                                     <button type="button" onclick="selectTopColor('#cc0000', this)" class="top-color-btn color-btn bg-red-700"></button>
@@ -516,7 +1016,7 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Song Title Color</label>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-soft mb-2">Song Title Color</label>
                                 <div class="flex gap-2 flex-wrap">
                                     <button type="button" onclick="selectBottomColor('#FFF5E1', this)" class="bottom-color-btn color-btn bg-[#FFF5E1] selected"></button>
                                     <button type="button" onclick="selectBottomColor('#cc0000', this)" class="bottom-color-btn color-btn bg-red-700"></button>
@@ -529,24 +1029,24 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="flex items-center justify-between bg-black p-4 rounded-lg border border-gray-700">
-                            <span class="text-sm font-display uppercase tracking-widest text-gray-300">Official Advisory Logo</span>
+
+                        <div class="flex items-center justify-between p-4 rounded-xl border border-line" style="background: rgba(22,36,74,0.55);">
+                            <span class="text-sm font-display uppercase tracking-widest text-soft">Official Advisory Logo</span>
                             <label class="toggle"><input type="checkbox" id="art-explicit" checked><span></span></label>
                         </div>
                     </div>
 
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square bg-black border border-white/10 rounded-lg flex items-center justify-center relative overflow-hidden shadow-2xl">
-                            <div id="art-placeholder" class="text-center text-gray-600"><i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i><p class="text-xs uppercase">Preview</p></div>
-                            <img id="art-preview" class="hidden w-full h-full object-cover">
-                            <div id="art-loading" class="hidden absolute inset-0 bg-black/80 flex flex-col items-center justify-center backdrop-blur-sm z-20"><div class="spinner mb-3"></div><p class="text-xs font-display uppercase tracking-widest text-trs-red mt-2">Synthesizing Artwork...</p></div>
+                        <div class="w-full aspect-square border border-line rounded-2xl flex items-center justify-center relative overflow-hidden shadow-2xl" style="background: radial-gradient(circle at 50% 30%, #22396a 0%, #101d3d 75%);">
+                            <div id="art-placeholder" class="text-center text-soft"><i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i><p class="text-xs uppercase tracking-widest">Preview</p></div>
+                            <img id="art-preview" class="hidden w-full h-full object-cover" alt="Generated cover art preview">
+                            <div id="art-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center backdrop-blur-sm z-20" style="background: rgba(16,29,61,0.85);"><div class="spinner mb-3"></div><p class="text-xs font-display uppercase tracking-widest text-accent2 mt-2">Synthesizing Artwork...</p></div>
                         </div>
-                        <button type="button" onclick="generateCover()" class="w-full bg-white text-black mt-6 py-4 font-display font-bold uppercase tracking-widest hover:bg-trs-red hover:text-white transition cursor-pointer border border-white flex justify-center items-center gap-2">
+                        <button type="button" onclick="generateCover()" class="btn-grad w-full mt-6 py-4 font-display font-bold uppercase tracking-widest cursor-pointer">
                             <i data-lucide="wand-2" class="w-5 h-5"></i> Generate Artwork
                         </button>
-                        <button type="button" id="art-download-btn" onclick="downloadArt()" class="hidden w-full bg-trs-red text-white mt-2 py-3 font-display font-bold uppercase tracking-widest hover:bg-white hover:text-black transition cursor-pointer shadow-[0_0_15px_rgba(204,0,0,0.4)]">
-                            <i data-lucide="download" class="w-5 h-5 inline mr-2"></i> Download Final PNG
+                        <button type="button" id="art-download-btn" onclick="downloadArt()" class="hidden btn-outline w-full mt-3 py-3 font-display font-bold uppercase tracking-widest cursor-pointer">
+                            <i data-lucide="download" class="w-5 h-5"></i> Download Final PNG
                         </button>
                     </div>
                 </div>
@@ -555,192 +1055,249 @@
     </div>
 
     <!-- ================= VIEW: RATES ================= -->
-    <div id="view-rates" class="view-section hidden pt-24 pb-12 px-6 min-h-screen bg-trs-dark">
+    <div id="view-rates" class="view-section hidden pt-28 pb-16 px-5 sm:px-6 min-h-screen">
         <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-12"><h1 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-4">Rates & <span class="text-trs-red">Booking</span></h1><p class="text-gray-500">Professional studio time. Transparent pricing.</p></div>
-            <div class="max-w-4xl mx-auto mb-8 border border-trs-red bg-[#0a0a0a] relative overflow-hidden">
-                <div class="absolute inset-y-0 left-0 w-1.5 bg-trs-red"></div>
+            <div class="text-center mb-10 md:mb-12 reveal">
+                <h1 class="h2 mb-4">Rates &amp; <span class="grad-text">Booking</span></h1>
+                <span class="h-rule h-rule-center mb-5"></span>
+                <p class="text-soft text-sm md:text-base">Professional studio time. Transparent pricing.</p>
+            </div>
+
+            <!-- FIRST20 -->
+            <div class="card relative overflow-hidden mb-5 md:mb-6 reveal">
+                <div class="absolute inset-y-0 left-0 w-1.5" style="background-image: linear-gradient(180deg,#f59e0b,#f59e0b66);"></div>
                 <div class="p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
                     <div class="flex-1">
-                        <p class="text-trs-red text-[10px] font-bold uppercase tracking-[0.35em] mb-3">New Client Special</p>
-                        <h2 class="font-display font-bold uppercase tracking-wide text-white text-2xl md:text-3xl leading-tight mb-2">$20 off your first 3-hour session</h2>
-                        <p class="text-gray-400 text-sm font-light leading-relaxed">Book three hours with an engineer and pay <span class="text-white font-bold">$130</span> instead of $150. First-time clients only, one session per client.</p>
+                        <p class="text-gold text-[10px] font-bold uppercase tracking-[0.35em] mb-3">New Client Special</p>
+                        <h2 class="font-display font-bold uppercase tracking-wide text-txt text-2xl md:text-3xl leading-tight mb-2">$20 off your first 3-hour session</h2>
+                        <p class="text-soft text-sm font-light leading-relaxed">Book three hours with an engineer and pay <span class="text-txt font-bold">$130</span> instead of $150. First-time clients only, one session per client.</p>
                     </div>
-                    <div class="shrink-0 md:text-right border-t md:border-t-0 md:border-l border-white/10 pt-5 md:pt-0 md:pl-8">
-                        <p class="text-gray-500 text-[10px] uppercase tracking-[0.3em] mb-2">Coupon code</p>
-                        <p class="font-display font-bold text-2xl md:text-3xl tracking-[0.25em] text-white border border-trs-red px-4 py-2 inline-block">FIRST20</p>
-                        <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="block mt-4 bg-trs-red text-white text-center px-6 py-3 font-display font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-trs-dark transition">Book &amp; Apply</a>
+                    <div class="shrink-0 md:text-right border-t md:border-t-0 md:border-l border-line/70 pt-5 md:pt-0 md:pl-8">
+                        <p class="text-soft text-[10px] uppercase tracking-[0.3em] mb-2">Coupon code</p>
+                        <p class="font-display font-bold text-2xl md:text-3xl tracking-[0.25em] text-txt border border-line px-4 py-2 inline-block rounded-lg" style="background: rgba(22,36,74,0.6);">FIRST20</p>
+                        <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="btn-grad block mt-4 px-6 py-3 font-display font-bold uppercase tracking-widest text-sm">Book &amp; Apply</a>
                     </div>
                 </div>
-                <p class="px-6 md:px-8 pb-5 -mt-1 text-[11px] text-gray-600 font-light">Enter FIRST20 at checkout when you book the 3-hour block. New clients only. Cannot be combined with other offers.</p>
+                <p class="px-6 md:px-8 pb-5 -mt-1 text-[11px] text-soft font-light">Enter FIRST20 at checkout when you book the 3-hour block. New clients only. Cannot be combined with other offers.</p>
             </div>
-            <div class="max-w-4xl mx-auto mb-8 border border-white/10 bg-[#0a0a0a] relative overflow-hidden">
-                <div class="absolute inset-y-0 left-0 w-1.5 bg-white/20"></div>
+
+            <!-- 4-hour sale -->
+            <div class="card relative overflow-hidden mb-6 md:mb-8 reveal reveal-d1">
+                <div class="absolute inset-y-0 left-0 w-1.5 bg-accent2"></div>
                 <div class="p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
                     <div class="flex-1">
-                        <p class="text-trs-red text-[10px] font-bold uppercase tracking-[0.35em] mb-3">On Sale &middot; No Code Needed</p>
-                        <h2 class="font-display font-bold uppercase tracking-wide text-white text-2xl md:text-3xl leading-tight mb-2">Four hours, self-service &mdash; $120</h2>
-                        <p class="text-gray-400 text-sm font-light leading-relaxed">The 4-hour session with no engineer is on sale at <span class="text-white font-bold">$120 flat</span>. Open to everyone. $50 deposit when you book, $70 balance at the session.</p>
+                        <p class="text-acct text-[10px] font-bold uppercase tracking-[0.35em] mb-3">On Sale &middot; No Code Needed</p>
+                        <h2 class="font-display font-bold uppercase tracking-wide text-txt text-2xl md:text-3xl leading-tight mb-2">Four hours, self-service &mdash; $120</h2>
+                        <p class="text-soft text-sm font-light leading-relaxed">The 4-hour session with no engineer is on sale at <span class="text-txt font-bold">$120 flat</span>. Open to everyone. $50 deposit when you book, $70 balance at the session.</p>
                     </div>
-                    <div class="shrink-0 md:text-right border-t md:border-t-0 md:border-l border-white/10 pt-5 md:pt-0 md:pl-8">
-                        <p class="text-gray-500 text-[10px] uppercase tracking-[0.3em] mb-2">Booking</p>
-                        <p class="font-display font-bold text-3xl text-white leading-none mb-1">$50</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-[0.25em] mb-4">Deposit now</p>
-                        <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="block bg-white text-black text-center px-6 py-3 font-display font-bold uppercase tracking-widest text-sm hover:bg-trs-red hover:text-white transition">Book 4 Hours</a>
+                    <div class="shrink-0 md:text-right border-t md:border-t-0 md:border-l border-line/70 pt-5 md:pt-0 md:pl-8">
+                        <p class="text-soft text-[10px] uppercase tracking-[0.3em] mb-2">Booking</p>
+                        <p class="font-display font-bold text-3xl text-txt leading-none mb-1">$50</p>
+                        <p class="text-soft text-[10px] uppercase tracking-[0.25em] mb-4">Deposit now</p>
+                        <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-grad block px-6 py-3 font-display font-bold uppercase tracking-widest text-sm">Book 4 Hours</a>
                     </div>
                 </div>
-                <p class="px-6 md:px-8 pb-5 -mt-1 text-[11px] text-gray-600 font-light">No promo code required. Remaining $70 is due at the session.</p>
+                <p class="px-6 md:px-8 pb-5 -mt-1 text-[11px] text-soft font-light">No promo code required. Remaining $70 is due at the session.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-[#080808] border border-white/5 p-6 hover:border-trs-red transition group flex flex-col shadow-xl">
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">Standard Hourly</h3>
-                    <p class="text-trs-red text-4xl font-display font-bold mb-6">$60<span class="text-base text-gray-500 font-normal">/hr</span></p>
-                    <ul class="text-gray-400 text-sm space-y-3 mb-8 flex-1 font-light"><li>• 2 Hour Minimum</li><li>• Engineer Included</li><li>• Raw Stems Delivery</li></ul>
-                    <a href="https://BeachSideRecording.as.me/" target="_blank" class="block text-center border border-white text-white py-3 font-display uppercase tracking-widest text-sm hover:bg-white hover:text-black transition cursor-pointer">Book Hourly</a>
+
+            <div class="grid md:grid-cols-3 gap-5 md:gap-6 items-stretch">
+                <div class="card p-6 flex flex-col reveal">
+                    <h3 class="font-display font-bold text-2xl text-txt mb-2">Standard Hourly</h3>
+                    <p class="text-acct text-4xl font-display font-bold mb-6">$60<span class="text-base text-soft font-normal">/hr</span></p>
+                    <ul class="text-soft text-sm space-y-3 mb-8 flex-1 font-light"><li class="flex gap-2"><span class="text-acct">•</span> 2 Hour Minimum</li><li class="flex gap-2"><span class="text-acct">•</span> Engineer Included</li><li class="flex gap-2"><span class="text-acct">•</span> Raw Stems Delivery</li></ul>
+                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-outline block text-center py-3 font-display uppercase tracking-widest text-sm cursor-pointer">Book Hourly</a>
                 </div>
-                <div class="bg-trs-gray border-t-4 border-trs-red p-6 flex flex-col relative shadow-[0_0_30px_rgba(204,0,0,0.2)] md:-translate-y-4">
-                    <span class="absolute top-0 right-0 bg-trs-red text-white text-[10px] font-bold px-3 py-1 uppercase">Best Value</span>
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">The Foundation</h3>
-                    <p class="text-white text-4xl font-display font-bold mb-2">$130<span class="text-base text-gray-400 font-normal">/3hr</span> <span class="text-gray-600 text-xl font-normal line-through align-middle">$150</span></p>
-                    <p class="text-trs-red text-[10px] font-bold uppercase tracking-[0.25em] mb-6">New clients · code FIRST20</p>
-                    <ul class="text-gray-300 text-sm space-y-3 mb-8 flex-1 font-light"><li>• Save $50 off hourly</li><li>• Ideal for Singles</li><li>• Rough Mix Included</li></ul>
-                    <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" class="block text-center bg-trs-red border border-trs-red text-white py-3 font-display uppercase tracking-widest text-sm hover:bg-white hover:text-trs-dark transition cursor-pointer">Book 3 Hours</a>
+                <div class="card card-featured p-6 flex flex-col relative reveal reveal-d1">
+                    <span class="absolute top-0 right-0 text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-bl-lg" style="background-image: var(--grad-cta);">Best Value</span>
+                    <h3 class="font-display font-bold text-2xl text-txt mb-2">The Foundation</h3>
+                    <p class="text-txt text-4xl font-display font-bold mb-2">$130<span class="text-base text-soft font-normal">/3hr</span> <span class="text-soft text-xl font-normal line-through align-middle">$150</span></p>
+                    <p class="text-gold text-[10px] font-bold uppercase tracking-[0.25em] mb-6">New clients · code FIRST20</p>
+                    <ul class="text-soft text-sm space-y-3 mb-8 flex-1 font-light"><li class="flex gap-2"><span class="text-acct">•</span> Save $50 off hourly</li><li class="flex gap-2"><span class="text-acct">•</span> Ideal for Singles</li><li class="flex gap-2"><span class="text-acct">•</span> Rough Mix Included</li></ul>
+                    <a href="https://BeachSideRecording.as.me/?appointmentType=37589251" target="_blank" rel="noopener noreferrer" class="btn-grad block text-center py-3 font-display uppercase tracking-widest text-sm cursor-pointer">Book 3 Hours</a>
                 </div>
-                <div class="bg-[#080808] border border-white/5 p-6 hover:border-trs-red transition group flex flex-col shadow-xl">
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">The Hitmaker</h3>
-                    <p class="text-trs-red text-4xl font-display font-bold mb-6">$200<span class="text-base text-gray-500 font-normal">/4hr</span></p>
-                    <ul class="text-gray-400 text-sm space-y-3 mb-8 flex-1 font-light"><li>• Save $40</li><li>• EP Tracking</li><li>• Priority Delivery</li></ul>
-                    <a href="https://BeachSideRecording.as.me/" target="_blank" class="block text-center border border-white text-white py-3 font-display uppercase tracking-widest text-sm hover:bg-white hover:text-black transition cursor-pointer">Book 4 Hours</a>
+                <div class="card p-6 flex flex-col reveal reveal-d2">
+                    <h3 class="font-display font-bold text-2xl text-txt mb-2">The Hitmaker</h3>
+                    <p class="text-acct text-4xl font-display font-bold mb-6">$200<span class="text-base text-soft font-normal">/4hr</span></p>
+                    <ul class="text-soft text-sm space-y-3 mb-8 flex-1 font-light"><li class="flex gap-2"><span class="text-acct">•</span> Save $40</li><li class="flex gap-2"><span class="text-acct">•</span> EP Tracking</li><li class="flex gap-2"><span class="text-acct">•</span> Priority Delivery</li></ul>
+                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-outline block text-center py-3 font-display uppercase tracking-widest text-sm cursor-pointer">Book 4 Hours</a>
                 </div>
             </div>
+
             <!-- Pricing Comparison Table -->
-            <div class="mt-16">
-              <h2 class="text-2xl md:text-3xl font-display font-bold uppercase tracking-wide text-white mb-2 text-center">Full Pricing Breakdown</h2>
-              <p class="text-gray-500 text-center mb-8 text-sm">All the options at a glance</p>
-              
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-trs-red/50">
-                      <th class="py-3 px-4 text-trs-red font-display uppercase tracking-widest text-sm">Service</th>
-                      <th class="py-3 px-4 text-gray-400 font-display uppercase tracking-widest text-sm">Price</th>
-                      <th class="py-3 px-4 text-gray-400 font-display uppercase tracking-widest text-sm hidden md:table-cell">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Standard Rate (With Engineer)</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$60/hr</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">2hr minimum, engineer included</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Recording (No Engineer)</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$40/hr</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">3hr minimum, self-service</td>
-                    </tr>
-                    <tr class="border-b border-trs-red/30 bg-trs-red/5">
-                      <td class="py-3 px-4 text-white font-bold">4-Hour Session (No Engineer) — On Sale</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$120</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">Self-service &middot; $50 deposit at booking, $70 balance at the session &middot; no code needed</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Block Special — 3 Hours ⭐</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$150</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">With engineer, includes free pre-mix &amp; master · $130 first session with FIRST20</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Block Special — 4 Hours</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$200</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">With engineer, includes free pre-mix &amp; master</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Extended Block (No Engineer)</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$30/hr</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">For sessions over 5 hours</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Radio-Ready Mix &amp; Master</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">From $150</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">72-hour turnaround</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-trs-gray/50 transition">
-                      <td class="py-3 px-4 text-white font-bold">Bounced Stems</td>
-                      <td class="py-3 px-4 text-trs-red font-bold">$20/track</td>
-                      <td class="py-3 px-4 text-gray-400 text-sm hidden md:table-cell">Per track</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="text-gray-600 text-xs text-center mt-4 uppercase tracking-widest">⭐ Block specials include free pre-mix &amp; master with engineer</p>
+            <div class="mt-14 md:mt-16 reveal">
+                <h2 class="h2 text-2xl md:text-3xl mb-2 text-center">Full Pricing Breakdown</h2>
+                <span class="h-rule h-rule-center mb-4"></span>
+                <p class="text-soft text-center mb-8 text-sm">All the options at a glance</p>
+
+                <div class="overflow-x-auto rounded-2xl border border-line" style="background: rgba(35,59,100,0.55);">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-line">
+                                <th class="py-3 px-4 text-acct font-display uppercase tracking-widest text-sm">Service</th>
+                                <th class="py-3 px-4 text-soft font-display uppercase tracking-widest text-sm">Price</th>
+                                <th class="py-3 px-4 text-soft font-display uppercase tracking-widest text-sm hidden md:table-cell">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Standard Rate (With Engineer)</td>
+                                <td class="py-3 px-4 text-acct font-bold whitespace-nowrap">$60/hr</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">2hr minimum, engineer included</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Recording (No Engineer)</td>
+                                <td class="py-3 px-4 text-acct font-bold whitespace-nowrap">$40/hr</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">3hr minimum, self-service</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition" style="background: rgba(59,130,246,0.12);">
+                                <td class="py-3 px-4 text-txt font-bold border-l-2 border-accent">4-Hour Session (No Engineer) — On Sale</td>
+                                <td class="py-3 px-4 text-acct font-bold">$120</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">Self-service &middot; $50 deposit at booking, $70 balance at the session &middot; no code needed</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Block Special — 3 Hours <i data-lucide="star" class="inline-block w-4 h-4 text-gold fill-current align-[-3px]"></i></td>
+                                <td class="py-3 px-4 text-acct font-bold">$150</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">With engineer, includes free pre-mix &amp; master · $130 first session with FIRST20</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Block Special — 4 Hours</td>
+                                <td class="py-3 px-4 text-acct font-bold">$200</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">With engineer, includes free pre-mix &amp; master</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Extended Block (No Engineer)</td>
+                                <td class="py-3 px-4 text-acct font-bold whitespace-nowrap">$30/hr</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">For sessions over 5 hours</td>
+                            </tr>
+                            <tr class="border-b border-line/70 hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Radio-Ready Mix &amp; Master</td>
+                                <td class="py-3 px-4 text-acct font-bold whitespace-nowrap">From $150</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">72-hour turnaround</td>
+                            </tr>
+                            <tr class="hover:bg-accs/60 transition">
+                                <td class="py-3 px-4 text-txt font-bold">Bounced Stems</td>
+                                <td class="py-3 px-4 text-acct font-bold whitespace-nowrap">$20/track</td>
+                                <td class="py-3 px-4 text-soft text-sm hidden md:table-cell">Per track</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-soft text-xs text-center mt-4 uppercase tracking-widest"><i data-lucide="star" class="inline-block w-3.5 h-3.5 text-gold fill-current align-[-3px] mr-1"></i>Block specials include free pre-mix &amp; master with engineer</p>
             </div>
         </div>
     </div>
 
-    <!-- Location & Social Footer -->
-    <section id="location" class="py-16 bg-black px-6 border-t border-white/5">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-                <h2 class="text-3xl md:text-5xl font-display font-bold uppercase tracking-wide text-white mb-8">Location</h2>
-                <div class="space-y-6 text-gray-300">
-                    <div><p class="text-trs-red text-sm uppercase tracking-widest font-bold mb-1">Address</p><p class="text-lg">233 S Market St, Inglewood, CA 90301</p></div>
-                    <div><p class="text-trs-red text-sm uppercase tracking-widest font-bold mb-1">Phone</p><a href="tel:+13234002065" class="text-lg hover:text-white transition">(323) 400-2065</a></div>
-                    <div><p class="text-trs-red text-sm uppercase tracking-widest font-bold mb-1">Hours</p><p class="text-lg">Open 24 Hours, 7 Days</p></div>
+    <!-- Location -->
+    <section id="location" class="section">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+            <div class="reveal">
+                <h2 class="h2 mb-8">Location</h2>
+                <div class="space-y-6 text-txt">
+                    <div class="flex gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-xl border border-line flex items-center justify-center bg-accs/60"><i data-lucide="map-pin" class="w-5 h-5 text-accent2"></i></div>
+                        <div><p class="text-accent2 text-xs font-cond font-semibold uppercase tracking-[0.22em] mb-1">Address</p><p class="text-base sm:text-lg">233 S Market St, Inglewood, CA 90301</p></div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-xl border border-line flex items-center justify-center bg-accs/60"><i data-lucide="phone" class="w-5 h-5 text-accent2"></i></div>
+                        <div><p class="text-accent2 text-xs font-cond font-semibold uppercase tracking-[0.22em] mb-1">Phone</p><a href="tel:+132****2065" class="text-base sm:text-lg hover:text-accent2 transition">(323) 400-2065</a></div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-xl border border-line flex items-center justify-center bg-accs/60"><i data-lucide="clock" class="w-5 h-5 text-accent2"></i></div>
+                        <div><p class="text-accent2 text-xs font-cond font-semibold uppercase tracking-[0.22em] mb-1">Hours</p><p class="text-base sm:text-lg">Open 24 Hours, 7 Days</p></div>
+                    </div>
                 </div>
             </div>
-            <div class="rounded-xl overflow-hidden h-80 md:h-96 bg-trs-gray border border-white/10">
+            <div class="tile-frame h-72 md:h-96 reveal reveal-d1" style="background:#16244a;">
                 <!-- Using foolproof Q parameter for Google Maps to avoid rejection errors -->
-                <iframe src="https://maps.google.com/maps?q=233%20S%20Market%20St,%20Inglewood,%20CA%2090301&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="https://maps.google.com/maps?q=233%20S%20Market%20St,%20Inglewood,%20CA%2090301&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; filter: invert(92%) hue-rotate(185deg) saturate(0.85) brightness(0.95);" allowfullscreen="" loading="lazy" title="Beachside Studios map"></iframe>
             </div>
         </div>
     </section>
 
-    <footer class="bg-trs-dark py-12 px-6 border-t border-white/5 text-center">
-        <img src="1000049066.png" class="w-12 h-12 mx-auto mb-4 object-contain bg-black rounded-full border border-white/20 hover:scale-110 transition cursor-pointer" onclick="navigateTo('view-home')">
-        <p class="font-urban text-xl uppercase tracking-widest text-white mb-6">Beachside Studios</p>
-        <div class="flex justify-center gap-6 mb-6 flex-wrap">
-            <a href="https://www.instagram.com/beachside.studios?igsh=MzRlODBiNWFlZA==" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-trs-red transition bg-white/5 px-5 py-3 rounded-lg border border-white/10 cursor-pointer"><i data-lucide="instagram" class="w-5 h-5"></i><span class="text-sm font-display uppercase">Instagram</span></a>
-            <a href="https://www.tiktok.com/@beachsidestudios?_r=1&_t=ZP-95GVCP5O8fX" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-trs-red transition bg-white/5 px-5 py-3 rounded-lg border border-white/10 cursor-pointer"><i data-lucide="music-2" class="w-5 h-5"></i><span class="text-sm font-display uppercase">TikTok</span></a>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-8">
+            <div class="grid gap-10 md:grid-cols-12">
+                <div class="md:col-span-5 reveal">
+                    <div class="flex items-center gap-3 mb-5">
+                        <img src="1000049066.png" class="brand-crest w-12 h-12 object-contain rounded-full cursor-pointer hover:scale-105 transition" onclick="navigateTo('view-home')" alt="Beachside Studios crest">
+                        <p class="font-urban text-xl uppercase tracking-[0.16em] text-txt">Beachside <span class="grad-text">Studios</span></p>
+                    </div>
+                    <p class="text-soft text-sm leading-relaxed max-w-sm mb-6">Stop Just Recording. Start Making History. A premium private recording facility in the heart of Inglewood, CA — open 24 hours, 7 days.</p>
+                    <div class="flex gap-3 flex-wrap">
+                        <a href="https://www.instagram.com/beachside.studios?igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="social-btn"><i data-lucide="instagram" class="w-4 h-4"></i> Instagram</a>
+                        <a href="https://www.tiktok.com/@beachsidestudios?_r=1&_t=ZP-95GVCP5O8fX" target="_blank" rel="noopener noreferrer" class="social-btn"><i data-lucide="music-2" class="w-4 h-4"></i> TikTok</a>
+                    </div>
+                </div>
+                <div class="md:col-span-3 reveal reveal-d1">
+                    <p class="text-accent2 font-cond font-semibold text-xs uppercase tracking-[0.24em] mb-4">Studio</p>
+                    <ul class="space-y-2.5">
+                        <li><button type="button" onclick="navigateTo('view-home')" class="footer-link text-left cursor-pointer">Home</button></li>
+                        <li><button type="button" onclick="scrollToSection('studio-gallery')" class="footer-link text-left cursor-pointer">The Studio</button></li>
+                        <li><button type="button" onclick="navigateTo('view-rates')" class="footer-link text-left cursor-pointer">Rates &amp; Booking</button></li>
+                        <li><button type="button" onclick="scrollToSection('location')" class="footer-link text-left cursor-pointer">Location</button></li>
+                        <li><button type="button" onclick="navigateToAI('audio')" class="footer-link text-left cursor-pointer">AI Mix &amp; Master</button></li>
+                        <li><button type="button" onclick="navigateToAI('cover')" class="footer-link text-left cursor-pointer">Cover Art Lab</button></li>
+                        <li><a href="https://beachside-premium.vercel.app" target="_blank" class="footer-link text-purple">Premium Studio</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 reveal reveal-d2">
+                    <p class="text-accent2 font-cond font-semibold text-xs uppercase tracking-[0.24em] mb-4">Visit</p>
+                    <ul class="space-y-3 text-sm text-soft">
+                        <li class="flex gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 mt-1 text-accent2 shrink-0"></i><span>233 S Market St,<br>Inglewood, CA 90301</span></li>
+                        <li class="flex gap-2.5"><i data-lucide="phone" class="w-4 h-4 mt-1 text-accent2 shrink-0"></i><a href="tel:+132****2065" class="footer-link">(323) 400-2065</a></li>
+                        <li class="flex gap-2.5"><i data-lucide="clock" class="w-4 h-4 mt-1 text-accent2 shrink-0"></i><span>Open 24 Hours, 7 Days</span></li>
+                    </ul>
+                    <a href="https://BeachSideRecording.as.me/" target="_blank" rel="noopener noreferrer" class="btn-grad mt-6 px-6 py-3 font-display font-bold uppercase tracking-[0.18em] text-xs">Book a Session</a>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-txt2 text-[11px] uppercase tracking-[0.2em]">© 2026 Beachside Studio. All Rights Reserved.</p>
+                <p class="text-txt2 text-[11px] uppercase tracking-[0.2em]">Inglewood, California</p>
+            </div>
         </div>
-        <p class="text-gray-600 text-xs uppercase tracking-widest">© 2026 Beachside Studio. All Rights Reserved.</p>
     </footer>
 
     <!-- Yachty Chatbot -->
-    <div id="chatbot" class="fixed bottom-24 right-6 z-[60] max-w-[320px] w-full hidden mx-4 sm:mx-0">
-        <div class="bg-[#080808] border-2 border-trs-red rounded-xl shadow-[0_0_40px_rgba(204,0,0,0.4)] overflow-hidden">
-            <div class="bg-trs-red p-4 flex items-center justify-between relative">
-                <div class="flex items-center gap-3"><div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-trs-red font-bold text-xs font-urban border border-white">Y</div><div><h4 class="font-display font-bold text-sm uppercase tracking-widest">Yachty AI</h4><p class="text-white/80 text-[10px]">Virtual Studio Agent</p></div></div>
-                <button type="button" onclick="closeChat()" class="text-white hover:text-black transition p-1 rounded-full hover:bg-black/20 z-[70] relative bg-transparent border-none cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div id="chatbot" class="fixed bottom-24 right-4 sm:right-6 z-[60] max-w-[330px] w-full hidden pr-0">
+        <div class="chat-panel">
+            <div class="chat-head p-4 flex items-center justify-between relative">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-xs font-urban border border-line" style="background-image: var(--grad-cta);">Y</div>
+                    <div><h4 class="font-display font-bold text-sm uppercase tracking-widest text-txt leading-none mb-1">Yachty AI</h4><p class="text-soft text-[10px] uppercase tracking-widest">Virtual Studio Agent</p></div>
+                </div>
+                <button type="button" onclick="closeChat()" class="text-soft hover:text-white transition p-1 rounded-lg hover:bg-white/10 z-[70] relative bg-transparent border-none cursor-pointer" aria-label="Close chat"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="chat-messages" class="h-64 p-4 overflow-y-auto space-y-3 bg-black/60" style="-webkit-overflow-scrolling: touch;">
-                <div class="flex gap-2"><div class="bg-[#1f1f1f] p-3 rounded-lg rounded-tl-none text-sm text-gray-200 max-w-[85%] border border-white/5">What's good! I'm Yachty, your virtual studio concierge. I know every detail about Beachside Studios. Ask me about our gear, rates, mixing, or tap a link below!</div></div>
+            <div id="chat-messages" class="h-64 p-4 overflow-y-auto space-y-3" style="-webkit-overflow-scrolling: touch;">
+                <div class="flex gap-2"><div class="bubble-bot p-3 text-sm max-w-[85%]">What's good! I'm Yachty, your virtual studio concierge. I know every detail about Beachside Studios. Ask me about our gear, rates, mixing, or tap a link below!</div></div>
             </div>
-            <div id="quick-buttons" class="px-3 py-3 bg-black/40 flex flex-wrap gap-2 border-t border-trs-red/30"></div>
-            <div class="p-3 bg-[#0a0a0a] flex gap-2 border-t border-white/5">
-                <input type="text" id="chat-input" class="flex-1 bg-black/50 border border-gray-800 rounded-lg px-4 py-2 text-sm text-white focus:border-trs-red focus:outline-none" placeholder="Ask Yachty...">
-                <button type="button" onclick="sendChat()" class="bg-trs-red text-white p-2 rounded-lg hover:bg-white hover:text-trs-dark transition cursor-pointer"><i data-lucide="send" class="w-4 h-4"></i></button>
-                <button type="button" onclick="toggleVoice()" id="voice-btn" class="bg-gray-800 text-white p-2 rounded-lg hover:bg-gray-600 transition cursor-pointer"><i data-lucide="mic" class="w-4 h-4"></i></button>
+            <div id="quick-buttons" class="px-3 py-3 flex flex-wrap gap-2 border-t border-line/70" style="background: rgba(22,36,74,0.6);"></div>
+            <div class="p-3 flex gap-2 border-t border-line" style="background: #16244a;">
+                <input type="text" id="chat-input" class="chat-input flex-1 rounded-xl px-4 py-2 text-sm" placeholder="Ask Yachty...">
+                <button type="button" onclick="sendChat()" class="btn-grad p-2.5 rounded-xl cursor-pointer" aria-label="Send message"><i data-lucide="send" class="w-4 h-4"></i></button>
+                <button type="button" onclick="toggleVoice()" id="voice-btn" class="btn-outline p-2.5 rounded-xl cursor-pointer" aria-label="Voice input"><i data-lucide="mic" class="w-4 h-4"></i></button>
             </div>
         </div>
     </div>
 
-    <button type="button" onclick="openChat()" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-trs-red rounded-full shadow-[0_5px_20px_rgba(204,0,0,0.5)] flex items-center justify-center hover:scale-110 transition active:scale-95 cursor-pointer">
+    <button type="button" id="chat-fab" onclick="openChat()" class="btn-grad fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center hover:scale-110 transition active:scale-95 cursor-pointer" aria-label="Open Yachty chat">
         <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
-        <span class="absolute -top-1 -right-1 w-3 h-3 bg-white border-2 border-trs-red rounded-full"></span>
+        <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-good border-2 border-ink rounded-full"></span>
     </button>
 
     <!-- Lightbox Overlay -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-4" onclick="closeLightbox(event)">
-        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-gray-300 transition z-10 cursor-pointer">
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-[#0b1730]/95 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 text-txt hover:text-accent2 transition z-10 cursor-pointer" aria-label="Close lightbox">
             <i data-lucide="x" class="w-8 h-8"></i>
         </button>
-        <button type="button" onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 transition z-10 cursor-pointer">
+        <button type="button" onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 text-txt hover:text-accent2 transition z-10 cursor-pointer" aria-label="Previous image">
             <i data-lucide="chevron-left" class="w-10 h-10"></i>
         </button>
-        <button type="button" onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 transition z-10 cursor-pointer">
+        <button type="button" onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 text-txt hover:text-accent2 transition z-10 cursor-pointer" aria-label="Next image">
             <i data-lucide="chevron-right" class="w-10 h-10"></i>
         </button>
-        <img id="lightbox-img" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
-        <div id="lightbox-counter" class="absolute bottom-4 text-white/60 text-sm font-mono"></div>
+        <img id="lightbox-img" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-line" alt="Enlarged studio photo">
+        <div id="lightbox-counter" class="absolute bottom-4 text-txt/70 text-sm font-mono"></div>
     </div>
 
     <script>
@@ -863,11 +1420,11 @@
             document.getElementById('tab-cover').classList.toggle('hidden', t !== 'cover');
             const a = document.getElementById('btn-audio'), c = document.getElementById('btn-cover');
             if(t === 'audio') { 
-                a.className = "pb-4 px-4 font-display uppercase tracking-widest text-trs-red border-b-2 border-trs-red transition cursor-pointer"; 
-                c.className = "pb-4 px-4 font-display uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition cursor-pointer"; 
+                a.className = "pb-4 px-4 font-display uppercase tracking-widest text-accent2 border-b-2 border-accent2 transition cursor-pointer"; 
+                c.className = "pb-4 px-4 font-display uppercase tracking-widest text-txt2 border-b-2 border-transparent hover:text-txt transition cursor-pointer"; 
             } else { 
-                c.className = "pb-4 px-4 font-display uppercase tracking-widest text-trs-red border-b-2 border-trs-red transition cursor-pointer"; 
-                a.className = "pb-4 px-4 font-display uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition cursor-pointer"; 
+                c.className = "pb-4 px-4 font-display uppercase tracking-widest text-accent2 border-b-2 border-accent2 transition cursor-pointer"; 
+                a.className = "pb-4 px-4 font-display uppercase tracking-widest text-txt2 border-b-2 border-transparent hover:text-txt transition cursor-pointer"; 
             }
         }
 
@@ -904,7 +1461,7 @@
                 }
             }
             container.innerHTML = buttons.map(b =>
-                `<button type="button" onclick="quickChat('${b.msg.replace(/'/g, "\\'")}')" class="text-[10px] uppercase tracking-widest bg-trs-red/20 text-trs-red px-3 py-1.5 rounded-full hover:bg-trs-red hover:text-white transition cursor-pointer">${b.label}</button>`
+                `<button type="button" onclick="quickChat('${b.msg.replace(/'/g, "\\'")}')" class="chip hover:border-accent2 hover:text-white transition cursor-pointer">${b.label}</button>`
             ).join('');
         }
 
@@ -935,13 +1492,13 @@
             const div = document.createElement('div');
             div.id = 'typing-indicator';
             div.className = 'flex gap-2';
-            div.innerHTML = '<div class="bg-[#1f1f1f] p-3 rounded-lg rounded-tl-none text-sm text-gray-200 border border-white/5"><span class="inline-flex gap-1"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:0ms"></span><span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:150ms"></span><span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:300ms"></span></span> <span class="text-[10px] text-gray-500 ml-1">Yachty is typing...</span></div>';
+            div.innerHTML = '<div class="bubble-bot p-3 text-sm"><span class="inline-flex gap-1"><span class="w-1.5 h-1.5 bg-txt2 rounded-full animate-bounce" style="animation-delay:0ms"></span><span class="w-1.5 h-1.5 bg-txt2 rounded-full animate-bounce" style="animation-delay:150ms"></span><span class="w-1.5 h-1.5 bg-txt2 rounded-full animate-bounce" style="animation-delay:300ms"></span></span> <span class="text-[10px] text-txt2 ml-1">Yachty is typing...</span></div>';
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
             // Animate Yachty floating button and chat header icon
-            const floatBtn = document.querySelector('.fixed.bottom-6.right-6.z-50');
+            const floatBtn = document.getElementById('chat-fab');
             if (floatBtn) floatBtn.classList.add('yachty-thinking');
-            const yIcon = document.querySelector('#chatbot .w-8.h-8.bg-black.rounded-full');
+            const yIcon = document.querySelector('#chatbot .w-9.h-9.rounded-full');
             if (yIcon) yIcon.classList.add('y-typing');
         }
 
@@ -949,9 +1506,9 @@
             const el = document.getElementById('typing-indicator');
             if (el) el.remove();
             // Remove Yachty animations
-            const floatBtn = document.querySelector('.fixed.bottom-6.right-6.z-50');
+            const floatBtn = document.getElementById('chat-fab');
             if (floatBtn) floatBtn.classList.remove('yachty-thinking');
-            const yIcon = document.querySelector('#chatbot .w-8.h-8.bg-black.rounded-full');
+            const yIcon = document.querySelector('#chatbot .w-9.h-9.rounded-full');
             if (yIcon) yIcon.classList.remove('y-typing');
         }
 
@@ -1029,7 +1586,7 @@
 - Overtime: Sessions over 10hrs trigger overtime charges
 - Max guests: 5 per artist
 - Parking: Street parking available near the facility
-- 420 friendly ✓
+- 420 friendly
 - No smoking in booth, no weapons
 - Engineer breaks: 15min every 2hrs, 30min meal every 6hrs (on the clock)
 - Unsatisfied? Must notify manager DURING the session. After session ends, services deemed rendered.
@@ -1104,7 +1661,7 @@
           recognition.continuous = false;
           
           const btn = document.getElementById('voice-btn');
-          btn.innerHTML = '<i data-lucide="circle" class="w-4 h-4 text-red-500 fill-red-500"></i>';
+          btn.innerHTML = '<i data-lucide="circle" class="w-4 h-4 text-bad fill-bad"></i>';
           lucide.createIcons();
           isListening = true;
           
@@ -1140,7 +1697,7 @@
               setTimeout(() => {
                 document.getElementById('chatbot').classList.remove('hidden');
                 document.getElementById('chat-input').focus();
-                addMsg('Headed out? Before you go — want help picking the right session package? 🎤', false);
+                addMsg('Headed out? Before you go — want help picking the right session package?', false);
               }, 500);
             }
           }
@@ -1157,7 +1714,7 @@
             const a = document.getElementById('chat-messages');
             const d = document.createElement('div');
             d.className = `flex gap-2 ${u ? 'justify-end' : ''}`;
-            d.innerHTML = `<div class="${u ? 'bg-trs-red text-white rounded-tr-none' : 'bg-[#1f1f1f] text-gray-200 rounded-tl-none border border-white/5'} p-3 rounded-lg text-sm max-w-[85%]">${t}</div>`;
+            d.innerHTML = `<div class="${u ? 'bubble-user' : 'bubble-bot'} p-3 text-sm max-w-[85%]">${t}</div>`;
             a.appendChild(d);
             a.scrollTop = a.scrollHeight;
         }
@@ -1232,7 +1789,7 @@
                     pl.src = url; pl.load();
                     document.getElementById('download-master').href = url;
                 } catch(e) {
-                    err.classList.remove('hidden'), err.innerText = "❌ Error: " + e.message;
+                    err.classList.remove('hidden'), err.innerText = "Error: " + e.message;
                     document.getElementById('drop-zone').style.display='block';
                     document.getElementById('audio-processing').classList.add('hidden');
                 }
@@ -1438,6 +1995,27 @@
                     alert('Artwork Generation Failed. The AI server might be busy, try again in a moment!');
                 });
         }
+
+        // SCROLL REVEAL + NAV SCROLL STATE
+        (function setupMotion() {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            }
+            const items = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('in'));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            items.forEach(el => io.observe(el));
+        })();
     </script>
 </body>
 </html>
