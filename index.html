@@ -777,7 +777,7 @@
                     </div>
                 </div>
                 <div class="relative tile-frame reveal reveal-d1">
-                    <img src="20260330_050857.jpg" alt="Beachside Studios control room" class="w-full h-64 sm:h-80 lg:h-[420px] object-cover" loading="lazy">
+                    <img src="studio-galaxy-setup.jpg" alt="Beachside Studios home recording setup with galaxy projector lighting" class="w-full h-64 sm:h-80 lg:h-[420px] object-cover" loading="lazy">
                     <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(27,43,80,0) 45%, rgba(27,43,80,0.55) 100%);"></div>
                 </div>
             </div>
@@ -897,6 +897,10 @@
                         </div>
                         <h3 class="text-xl md:text-2xl font-display uppercase tracking-widest text-txt mb-4">Cover Artwork Generator</h3>
                         <p class="text-soft mb-8 text-sm leading-relaxed font-light text-center">Generate unique, royalty-free cover art using advanced AI. Stamp it with your Artist Name, Song Title, and the official Parental Advisory explicit content logo.</p>
+                        <div class="w-40 sm:w-44 aspect-square rounded-xl overflow-hidden border border-line mb-8 relative shadow-[0_18px_36px_-16px_rgba(0,0,0,0.85)]">
+                            <img src="cover-art-example.jpg" alt="Example AI-generated cover art: a teddy bear in a studio with the artist name ROSECO and the title Welcome to the Trap" class="w-full h-full object-cover" loading="lazy">
+                            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-[0.18em] text-white/95 px-2.5 py-1 rounded-full border border-white/20 backdrop-blur" style="background: rgba(10,18,38,0.72);">Sample output</span>
+                        </div>
                         <button type="button" onclick="navigateToAI('cover')" class="btn-grad mt-auto px-8 py-3.5 font-display font-bold uppercase tracking-widest text-sm w-full cursor-pointer">Open Cover Art Lab</button>
                     </div>
                 </div>
@@ -1038,7 +1042,11 @@
 
                     <div class="flex flex-col items-center">
                         <div class="w-full aspect-square border border-line rounded-2xl flex items-center justify-center relative overflow-hidden shadow-2xl" style="background: radial-gradient(circle at 50% 30%, #22396a 0%, #101d3d 75%);">
-                            <div id="art-placeholder" class="text-center text-soft"><i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i><p class="text-xs uppercase tracking-widest">Preview</p></div>
+                            <div id="art-placeholder" class="absolute inset-0">
+                                <img src="cover-art-example.jpg" alt="Example AI-generated cover art: a teddy bear in a studio with the artist name ROSECO and the title Welcome to the Trap" class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(16,29,61,0) 35%, rgba(16,29,61,0.9) 100%);"></div>
+                                <span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/95 px-3 py-1.5 rounded-full border border-white/20 backdrop-blur" style="background: rgba(10,18,38,0.72);">Sample output</span>
+                            </div>
                             <img id="art-preview" class="hidden w-full h-full object-cover" alt="Generated cover art preview">
                             <div id="art-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center backdrop-blur-sm z-20" style="background: rgba(16,29,61,0.85);"><div class="spinner mb-3"></div><p class="text-xs font-display uppercase tracking-widest text-accent2 mt-2">Synthesizing Artwork...</p></div>
                         </div>
